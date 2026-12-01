@@ -548,7 +548,7 @@
     .jumpbar-in{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-top:6px;padding-bottom:6px;flex-wrap:nowrap}
     .jumpbar .jb-home{display:none}
     .jumpbar a{justify-content:center;text-align:center;font-size:12.5px;padding:9px 3px;line-height:1.15;white-space:normal;min-height:44px}
-    .jumpbar a[data-jump="schedule"],.jumpbar a[data-jump="prices"],.jumpbar a[data-jump="about"],.jumpbar a[data-jump="members"],.jumpbar a[data-jump="support"],.jumpbar a[data-jump="comments"]{display:none}
+    .jumpbar a[data-jump="schedule"],.jumpbar a[data-jump="prices"],.jumpbar a[data-jump="about"],.jumpbar a[data-jump="members"],.jumpbar a[data-jump="support"],.jumpbar a[data-jump="comments"],.jumpbar a[data-jump="scoreboard"]{display:none}
     /* Story groups become tap-to-open accordions */
     .cat-head{cursor:pointer;user-select:none;-webkit-user-select:none}
     .cat-head::after{content:"▾";font-size:17px;color:var(--lime2);flex:none}
@@ -632,6 +632,38 @@
   .danger-zone p strong{color:var(--text)}
   .btn-danger{background:#c62f3b;color:#fff}
   .btn-danger:hover{background:#a31621}
+
+  /* ---------- Kickstarter banner ---------- */
+  .ks-banner{background:#07182B;color:#fff;border-bottom:3px solid #A3E635}
+  .ks-banner-in{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;padding:12px 0}
+  .ks-banner p{margin:0;font-size:15px;line-height:1.45;max-width:840px}
+  .ks-banner p strong{color:#A3E635;font-family:Archivo,sans-serif;letter-spacing:.01em}
+  .ks-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#A3E635;color:#07182B;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+  .ks-btn:hover{background:#b6ff2e}
+  @media(max-width:620px){.ks-banner-in{justify-content:flex-start}.ks-btn{width:100%}}
+
+  /* ---------- Rumour Scoreboard ---------- */
+  .sb-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:18px;font-size:15px}
+  .sb-stats strong{font-family:Archivo,sans-serif}
+  .sb-sep{color:var(--muted2);font-weight:700}
+  .sb-launch{color:var(--muted)}
+  .sb-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .sb-row{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .sb-row:hover{border-color:rgba(182,255,46,.4)}
+  .sb-date{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted2);white-space:nowrap;min-width:102px}
+  .sb-title{flex:1 1 280px;font-weight:700;font-size:16px;line-height:1.35;text-decoration:none}
+  .sb-title:hover{color:#5c9400;text-decoration:underline;text-underline-offset:3px}
+  @media(prefers-color-scheme:dark){.sb-title:hover{color:var(--lime)}}
+  .sb-chip{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap;line-height:1.2}
+  .chip-rumour{background:#ffd166;color:#231a00}
+  .chip-reported{background:transparent;color:var(--text);border:1.5px solid var(--muted2)}
+  .chip-open{background:rgba(163,230,53,.14);color:#4c7a00;border:1px solid rgba(163,230,53,.55)}
+  @media(prefers-color-scheme:dark){.chip-open{color:#A3E635}}
+  .sb-note{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .sb-note h3{font-family:Archivo,sans-serif;font-size:17px;margin:0 0 8px}
+  .sb-note p{margin:0;color:var(--muted);font-size:14.5px}
+  .sb-note p strong{color:var(--text);letter-spacing:.03em}
+  @media(max-width:620px){.sb-date{min-width:0}.sb-title{flex-basis:100%;order:4}}
 </style>
 </head>
 <body>
@@ -644,7 +676,7 @@
       <span><span class="brand-name">AI TECH UPDATE</span><span class="brand-sub" style="display:block">No hype · No fluff</span></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#members">Members</a>
+      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a>
       <a class="yt-btn" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">▶ YouTube — @AITechUpdateHQ</a>
     </nav>
     <div class="header-actions">
@@ -665,6 +697,7 @@
           <a class="browse-item" role="menuitem" href="#cat-shorts">Shorts</a>
           <span class="browse-group" aria-hidden="true">Read &amp; explore</span>
           <a class="browse-item" role="menuitem" href="#articles">Articles</a>
+          <a class="browse-item" role="menuitem" href="#scoreboard">Scoreboard</a>
           <a class="browse-item" role="menuitem" href="#schedule">Schedule</a>
           <a class="browse-item" role="menuitem" href="#prices">Prices (CAD)</a>
           <a class="browse-item" role="menuitem" href="#about">About</a>
@@ -690,6 +723,13 @@
     </div>
   </div>
 </header>
+
+<div class="ks-banner" role="region" aria-label="No hype. OS on Kickstarter">
+  <div class="wrap ks-banner-in">
+    <p><strong>No hype. OS is live on Kickstarter</strong> — our own operating system: no bloat, no ads, no tracking. Back it before January 28, 2027.</p>
+    <a class="ks-btn" href="https://www.kickstarter.com/projects/ai-tech-update/no-hype-os-no-hype-no-fluff" target="_blank" rel="noopener">Back it on Kickstarter ↗</a>
+  </div>
+</div>
 
 <div class="hero" id="top">
   <div class="wrap">
@@ -722,6 +762,7 @@
     <a href="#playlists" data-jump="playlists">Playlists</a>
     <a href="#latest" data-jump="latest">Stories</a>
     <a href="#articles" data-jump="articles">Articles</a>
+    <a href="#scoreboard" data-jump="scoreboard">Scoreboard</a>
     <a href="#schedule" data-jump="schedule">Schedule</a>
     <a href="#prices" data-jump="prices">Prices</a>
     <a href="#about" data-jump="about">About</a>
@@ -1575,6 +1616,110 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- RUMOUR SCOREBOARD -->
+  <section id="scoreboard">
+    <div class="sec-head"><div><h2>The Rumour <span>Scoreboard</span></h2><p class="sec-sub">Every claim we cover gets a label. When the truth lands, the verdict goes here — Confirmed, Dead, or Still open. No quiet edits, no pretending we never said it.</p></div></div>
+
+    <div class="sb-stats" aria-label="Scoreboard totals">
+      <span><strong>39</strong> stories labelled</span><span class="sb-sep" aria-hidden="true">·</span>
+      <span><strong>25</strong> Confirmed</span><span class="sb-sep" aria-hidden="true">·</span>
+      <span><strong>14</strong> claims tracked</span><span class="sb-sep" aria-hidden="true">·</span>
+      <span class="sb-launch">Scoreboard launched December 1, 2026 — verdicts land as stories resolve.</span>
+    </div>
+
+    <ul class="sb-list">
+      <li class="sb-row">
+        <span class="sb-date">Nov 29, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/shorts/mChvU4nVIMA" target="_blank" rel="noopener">GPT-6.2 Limits Drain Faster Now — Here&rsquo;s Why</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 29, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/shorts/pymFG3w5JwY" target="_blank" rel="noopener">OpenAI Countersues Apple — What Each Side Claims</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 27, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=XthLzt0WC3k" target="_blank" rel="noopener">GPT-6 Just Designed Proteins That Worked in a Real Lab</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 27, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=ihiDPhqBeg8" target="_blank" rel="noopener">OpenAI Admits a Billing Mistake — Your GPT-6.2 Limits Now Drain Faster</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 27, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://aitechupdate.ca" target="_blank" rel="noopener">OpenAI Is Testing Private Inference — AI That Can&rsquo;t See Your Business Data While It Works</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 3, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=ZLuBFU5VufA" target="_blank" rel="noopener">Apple Rushed the Duo</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 3, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=4yIYwcSwwAI" target="_blank" rel="noopener">Apple&rsquo;s Record $114.5B Quarter — And Why Christmas Costs More</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Nov 3, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=kaEcEteQO_o" target="_blank" rel="noopener">iPhone Duo Crackgate — What Apple Has Confirmed (and Hasn&rsquo;t)</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 23, 2026</span>
+        <span class="sb-chip chip-reported">Reported</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=U_-ACyBTbrQ" target="_blank" rel="noopener">Apple Took Nvidia&rsquo;s Crown — For a Few Hours</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 22, 2026</span>
+        <span class="sb-chip chip-rumour">Rumour</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=eUzo6gG1uvU" target="_blank" rel="noopener">ChatGPT Rumours: A Reworked Astra, Sol in Chat, and the GPT-6.2 Question</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 22, 2026</span>
+        <span class="sb-chip chip-rumour">Rumour</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=EPg6Ubyr86s" target="_blank" rel="noopener">Face ID on iPhone Duo 2? The Testing Rumour, Honestly</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 22, 2026</span>
+        <span class="sb-chip chip-rumour">Rumour</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=YwUU0v9fwmE" target="_blank" rel="noopener">The 9-Inch HomeView Rumour — A Robotic-Arm HomeView in 2027/2028?</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 22, 2026</span>
+        <span class="sb-chip chip-rumour">Rumour</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=8COtWnOa_20" target="_blank" rel="noopener">The M6 Macs — A Rumour, Honestly (Entry MacBook Pro &amp; iMac)</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+      <li class="sb-row">
+        <span class="sb-date">Oct 22, 2026</span>
+        <span class="sb-chip chip-rumour">Rumour</span>
+        <a class="sb-title" href="https://www.youtube.com/watch?v=Ltbd_R_qxDU" target="_blank" rel="noopener">iPad mini OLED — The Rumour, Honestly</a>
+        <span class="sb-chip chip-open">Open — Watching</span>
+      </li>
+    </ul>
+
+    <div class="sb-note">
+      <h3>How our labels work</h3>
+      <p><strong>CONFIRMED</strong> — announced or verified against a primary source. <strong>REPORTED</strong> — a credible outlet&rsquo;s reporting, not announced. <strong>RUMOUR</strong> — chatter, sightings and speculation, labelled as such and never upgraded without evidence.</p>
+    </div>
   </section>
 
   <!-- ARTICLES -->
@@ -3361,20 +3506,8 @@
 
   /* ---------- sharing ---------- */
   var shareMenu=null;
-  function shareUrl(id){ return location.href.split('#')[0]+'#'+id; }
+  function shareUrl(id){ return 'https://aitechupdate.ca/#'+id; }
   function closeShareMenu(){ if(shareMenu){ shareMenu.remove(); shareMenu=null; } }
-  function legacyCopy(t){
-    var ta=document.createElement('textarea');
-    ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
-    ta.remove(); return ok;
-  }
-  function copyText(t){
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      return navigator.clipboard.writeText(t).then(function(){ return true; },function(){ return legacyCopy(t); });
-    return Promise.resolve(legacyCopy(t));
-  }
   function openShareMenu(info,anchor){
     closeShareMenu();
     var url=shareUrl(info.id);
@@ -3383,15 +3516,6 @@
     shareMenu.setAttribute('role','menu');
     shareMenu.setAttribute('aria-label','Share options for \u201C'+info.title+'\u201D');
     var note=document.createElement('div'); note.className='sm-note'; note.textContent='Share this story:';
-    var copy=document.createElement('button');
-    copy.type='button'; copy.textContent='Copy link';
-    copy.setAttribute('aria-label','Copy the link to \u201C'+info.title+'\u201D');
-    copy.addEventListener('click',function(){
-      copyText(url).then(function(ok){
-        note.textContent=ok?'Link copied \u2014 paste it anywhere to share.':('Copy this link: '+url);
-        if(ok) setTimeout(closeShareMenu,1200);
-      });
-    });
     var x=document.createElement('a');
     x.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(info.title)+'&url='+encodeURIComponent(url);
     x.target='_blank'; x.rel='noopener'; x.textContent='Share on X';
@@ -3400,13 +3524,13 @@
     fb.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
     fb.target='_blank'; fb.rel='noopener'; fb.textContent='Share on Facebook';
     fb.setAttribute('aria-label','Share \u201C'+info.title+'\u201D on Facebook');
-    shareMenu.appendChild(note); shareMenu.appendChild(copy); shareMenu.appendChild(x); shareMenu.appendChild(fb);
+    shareMenu.appendChild(note); shareMenu.appendChild(x); shareMenu.appendChild(fb);
     document.body.appendChild(shareMenu);
     var r=anchor.getBoundingClientRect();
     var top=r.bottom+8, left=Math.max(10,Math.min(r.left,window.innerWidth-shareMenu.offsetWidth-10));
     if(top+shareMenu.offsetHeight>window.innerHeight-10) top=Math.max(10,r.top-shareMenu.offsetHeight-8);
     shareMenu.style.top=top+'px'; shareMenu.style.left=left+'px';
-    copy.focus();
+    x.focus();
   }
   function doShare(info,anchor){
     if(navigator.share){
