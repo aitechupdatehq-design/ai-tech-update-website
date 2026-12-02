@@ -699,11 +699,23 @@
   @media(max-width:620px){.sb-date{min-width:0}.sb-title{flex-basis:100%;order:4}}
 
   /* ---------- Support chat widget (self-contained FAQ bot) ---------- */
-  .sc-launcher{position:fixed;right:20px;bottom:20px;z-index:200;display:inline-flex;align-items:center;gap:8px;background:#07182B;color:#fff;border:2px solid #A3E635;border-radius:999px;padding:10px 18px 10px 14px;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.38)}
-  .sc-launcher svg{width:22px;height:22px;flex:none}
+  .sc-launcher{position:fixed;left:20px;bottom:20px;z-index:200;display:inline-flex;align-items:center;gap:10px;background:#07182B;color:#A3E635;border:2px solid #A3E635;border-radius:999px;padding:14px 24px 14px 19px;font:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .25s ease,opacity .25s ease}
+  .sc-launcher svg{width:24px;height:24px;flex:none}
   .sc-launcher:hover{background:#0d2242}
   .sc-launcher:focus-visible{outline:3px solid #A3E635;outline-offset:3px}
-  .sc-panel{position:fixed;right:20px;bottom:84px;z-index:200;width:min(380px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 108px);background:#0a1c33;border:1px solid rgba(163,230,53,.4);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;color:#f4f7ff;overscroll-behavior:contain}
+  /* Auto-hide while the page scrolls: slide toward the left edge and
+     fade out (transform/opacity only — no layout change, no jank).
+     Transform is independent of the .sc-lift bottom offset, so hiding
+     and lifting compose; removing the class restores whichever bottom
+     position is current. pointer-events off so the hidden pill can
+     never catch a tap meant for the page. */
+  .sc-launcher.sc-autohide{opacity:0;transform:translateX(-18px);pointer-events:none}
+  @media(prefers-reduced-motion:reduce){
+    /* No sliding for reduced-motion users — a plain fade only. */
+    .sc-launcher{transition:opacity .25s ease}
+    .sc-launcher.sc-autohide{transform:none}
+  }
+  .sc-panel{position:fixed;left:20px;bottom:92px;z-index:200;width:min(380px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 116px);background:#0a1c33;border:1px solid rgba(163,230,53,.4);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;color:#f4f7ff;overscroll-behavior:contain}
   .sc-panel[hidden]{display:none}
   .sc-header{background:#07182B;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid #A3E635;flex:none}
   .sc-title{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;letter-spacing:.01em}
@@ -732,21 +744,41 @@
   .sc-send:hover{background:#bcf451}
   .sc-send:focus-visible{outline:3px solid #fff;outline-offset:2px}
   @media(max-width:480px){
-    /* Compact launcher, raised into the empty band between the hero's
-       "Watch the latest video" button and the JUMP TO pill row, so in the
-       initial phone view it never covers the "All videos & stories" pill
-       (or any other jump pill) while still showing the icon + "Support". */
-    .sc-launcher{right:12px;bottom:60px;padding:5px 9px 5px 7px;font-size:12px;gap:4px;border-radius:999px}
-    .sc-launcher svg{width:15px;height:15px}
-    .sc-panel{right:12px;left:12px;width:auto;max-width:none;bottom:98px;height:560px;max-height:calc(100dvh - 122px)}
+    /* Full-size "Support chat" pill on phones too (~56px tap target,
+       16px label), kept at bottom:60px so it stays clear of the mobile
+       nav band at the foot of the screen. */
+    .sc-launcher{left:12px;bottom:60px;padding:14px 20px 14px 16px;font-size:16px;gap:9px;border-radius:999px}
+    .sc-launcher svg{width:24px;height:24px}
+    .sc-panel{right:12px;left:12px;width:auto;max-width:none;bottom:124px;height:560px;max-height:calc(100dvh - 148px)}
+  }
+  /* Footer clearance (above-phone widths): the launcher now sits at the
+     bottom-left, where the footer's trust badge also lives. When the
+     badge row scrolls into the launcher's band at the very bottom of
+     the page, the widget lifts itself just above the badge (the badge
+     row ends ~85px above the footer's bottom edge); everywhere else it
+     keeps its normal 20px corner offset. The script below toggles
+     .sc-lift via IntersectionObserver on the badge row. */
+  @media(min-width:481px){
+    /* Launcher carries both transitions: bottom for the lift, and
+       transform/opacity for the scroll auto-hide. */
+    .sc-launcher{transition:bottom .25s ease,transform .25s ease,opacity .25s ease}
+    .sc-panel{transition:bottom .25s ease}
+    .sc-launcher.sc-lift{bottom:96px}
+    .sc-panel.sc-lift{bottom:168px;max-height:calc(100dvh - 192px)}
+  }
+  @media(min-width:481px) and (prefers-reduced-motion:reduce){
+    /* Lift snaps (as before); the auto-hide keeps its plain fade. */
+    .sc-launcher{transition:opacity .25s ease}
+    .sc-panel{transition:none}
   }
 
   /* ---------- Desktop tidy-up (wide screens only) ----------
      One-row header: slightly tighter nav/action spacing so every item —
-     brand, all nav links incl. Merch, the YouTube button, Search and
-     Browse sections — sits on a single aligned row instead of the
-     YouTube button wrapping onto a row of its own. Tablet/phone keep
-     the hamburger layout untouched. */
+     brand, all nav links incl. Merch, Search and Browse sections —
+     sits on a single aligned row. The YouTube button no longer appears
+     in the header bar at these widths; it lives in the hamburger menu
+     (tablet/phone) and in the Browse sections menu instead. Tablet/phone
+     keep the hamburger layout untouched. */
   @media(min-width:1181px){
     /* Header inner runs wider than the 1200px content column (header
        only) so brand + nav + actions have room to share one row. */
@@ -754,7 +786,7 @@
     .brand{gap:8px;flex:none}
     .nav{flex-wrap:nowrap;gap:0;flex:none;min-width:0}
     .nav a{font-size:13px;padding:8px 5px;white-space:nowrap;flex:none}
-    .nav a.yt-btn{padding:8px 10px}
+    .nav a.yt-btn{display:none}
     .header-actions{gap:6px;flex:none}
     .search-toggle{padding:9px 10px;font-size:13.5px;white-space:nowrap}
     .browse-btn{padding:9px 10px;font-size:13.5px}
@@ -776,7 +808,7 @@
       <span><span class="brand-name">AI TECH UPDATE</span><span class="brand-sub" style="display:block">No hype · No fluff</span></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a><a href="https://aitechupdate-merch.netlify.app" target="_blank" rel="noopener">Merch</a>
+      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a><a href="https://aitechupdate-merch.netlify.app">Merch</a>
       <a class="yt-btn" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">▶ YouTube — @AITechUpdateHQ</a>
     </nav>
     <div class="header-actions">
@@ -804,6 +836,7 @@
           <span class="browse-group" aria-hidden="true">Channel</span>
           <a class="browse-item" role="menuitem" href="#members">Members</a>
           <a class="browse-item" role="menuitem" href="#support">Support</a>
+          <a class="browse-item" role="menuitem" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">YouTube — @AITechUpdateHQ</a>
         </div>
       </div>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -3945,7 +3978,7 @@
 <!-- Support chat widget: self-contained FAQ bot (no external calls) -->
 <button type="button" class="sc-launcher" id="sc-launcher" aria-label="Open support chat" aria-expanded="false" aria-controls="sc-panel">
   <svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-  <span>Support</span>
+  <span>Support chat</span>
 </button>
 <div class="sc-panel" id="sc-panel" role="dialog" aria-label="AI Tech Update Support chat" hidden>
   <div class="sc-header">
@@ -3971,6 +4004,48 @@
   var form=document.getElementById('sc-form');
   var input=document.getElementById('sc-input');
   var greeted=false;
+
+  /* Footer clearance: when the footer's trust-badge row scrolls into
+     the bottom strip of the viewport (where this bottom-left widget
+     sits), lift the launcher and panel above the badge; the matching
+     .sc-lift rules live in the widget CSS above. */
+  var trustRow=document.querySelector('.foot-trust');
+  if(trustRow&&'IntersectionObserver' in window){
+    var liftObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        launcher.classList.toggle('sc-lift',entry.isIntersecting);
+        panel.classList.toggle('sc-lift',entry.isIntersecting);
+      });
+    },{rootMargin:'-88% 0px 0px 0px',threshold:0});
+    liftObserver.observe(trustRow);
+  }
+
+  /* Auto-hide on scroll: while the page is actively scrolling, the
+     launcher slides toward the left edge and fades out (.sc-autohide);
+     ~0.9s after the last scroll event it returns. It never hides while
+     the panel is open, while the launcher holds keyboard focus, or
+     while it is being pressed/touched. One passive listener, one
+     class, one timeout — nothing else is touched. */
+  var scHideTimer=null;
+  var scPressing=false;
+  function scShow(){
+    if(scHideTimer){ clearTimeout(scHideTimer); scHideTimer=null; }
+    launcher.classList.remove('sc-autohide');
+  }
+  function scArmReturn(){
+    if(scHideTimer) clearTimeout(scHideTimer);
+    scHideTimer=setTimeout(scShow,900);
+  }
+  window.addEventListener('scroll',function(){
+    if(panel.hidden&&!scPressing&&document.activeElement!==launcher){
+      launcher.classList.add('sc-autohide');
+    }
+    scArmReturn();
+  },{passive:true});
+  launcher.addEventListener('focus',scShow);
+  launcher.addEventListener('pointerdown',function(){ scPressing=true; scShow(); });
+  window.addEventListener('pointerup',function(){ scPressing=false; });
+  window.addEventListener('pointercancel',function(){ scPressing=false; });
 
   function scrollDown(){ thread.scrollTop=thread.scrollHeight; }
 
@@ -4041,6 +4116,7 @@
   }
 
   function openPanel(){
+    scShow();
     panel.hidden=false;
     launcher.setAttribute('aria-expanded','true');
     if(!greeted){ greeted=true; addBot(KB.greeting,[]); }
