@@ -16,7 +16,7 @@
     --bg:var(--navy); --text:var(--white);
     --fest-red:#a31621; --fest-red-deep:#7a1f1f; --fest-gold:#c9a227; --fest-gold-lt:#e8c46a; --fest-green:#1d4a2f; --fest-green-lt:#2e7d4f;
     --shadow:0 10px 30px rgba(0,0,0,.28);
-    --header-h:64px;
+    --header-h:74px;
   }
   @media (prefers-color-scheme: light){
     :root{ --bg:#eef1f8; --text:#0a1428; --muted:#44516e; --muted2:#54637f; --panel:#ffffff; --card:#ffffff; --line:rgba(10,20,40,.13); --navy2:#0b162c; --shadow:0 10px 26px rgba(10,20,40,.10); }
@@ -34,28 +34,29 @@
   .skip-link:focus{top:0}
 
   /* ---------- Header ---------- */
-  .topbar{position:sticky;top:0;z-index:60;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
-  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;min-height:var(--header-h)}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(7,14,29,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.10);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .topbar::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fest-red),var(--fest-gold),var(--fest-green-lt),var(--fest-gold),var(--fest-red))}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;min-height:var(--header-h)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
   .chip{width:38px;height:38px;background:var(--lime);border-radius:9px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;color:#071018;font-size:18px;letter-spacing:-.02em;flex:none}
-  .logo{width:34px;height:34px;border-radius:9px;flex:none;display:block}
+  .logo{width:40px;height:40px;border-radius:10px;flex:none;display:block}
   .logo-lg{width:48px;height:48px;border-radius:12px;margin-bottom:14px}
   .logo-sm{width:26px;height:26px;border-radius:7px;vertical-align:-7px;margin-right:8px}
-  .brand-name{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.06em;font-size:15px;line-height:1;white-space:nowrap}
+  .brand-name{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.06em;font-size:15.5px;line-height:1;white-space:nowrap}
   .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d0;margin-top:3px}
   .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-  .nav a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;color:#dbe6ff;min-height:44px;display:inline-flex;align-items:center}
-  .nav a:hover{color:var(--lime)}
+  .nav a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:#dbe6ff;min-height:44px;display:inline-flex;align-items:center}
+  .nav a:hover{background:rgba(255,255,255,.10);color:#fff}
   .yt-btn{background:var(--lime);color:#071018 !important;font-weight:800}
   .yt-btn:hover{background:var(--lime2)}
-  .nav-toggle{display:none;appearance:none;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .nav-toggle{display:none;appearance:none;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:46px;height:46px;cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
   .nav-toggle span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
   .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
   .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   @media(max-width:1180px){
     html,body{overflow-x:clip}
-    .topbar-in{flex-wrap:wrap;padding:10px 0;row-gap:0;min-height:0}
+    .topbar-in{flex-wrap:wrap;padding:12px 0;row-gap:0;min-height:0}
     .nav-toggle{display:inline-flex}
     .nav{display:none;flex-basis:100%;flex-direction:column;flex-wrap:nowrap;gap:4px;justify-content:flex-start;padding-top:12px}
     .nav.open{display:flex}
@@ -65,8 +66,8 @@
 
   /* Header actions — Search toggle + Browse sections */
   .header-actions{display:flex;align-items:center;gap:8px;flex:none}
-  .search-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
-  .search-toggle:hover{border-color:var(--lime);color:var(--lime)}
+  .search-toggle{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;background:var(--lime);border:0;border-radius:11px;color:#071018;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .search-toggle:hover{background:var(--lime2)}
   .search-toggle:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
   .search-toggle svg{flex:none}
   @media(max-width:700px){
@@ -92,7 +93,7 @@
 
   /* Browse sections drop-down */
   .browse-dd{position:relative}
-  .browse-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 13px;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;font:inherit;font-size:14.5px;cursor:pointer;text-align:left}
+  .browse-btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:11px;color:#fff;font:inherit;font-size:14.5px;cursor:pointer;text-align:left}
   .browse-btn:hover{border-color:var(--lime)}
   .browse-btn:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
   .browse-btn-label{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.01em;white-space:nowrap}
@@ -124,7 +125,7 @@
   }
 
   /* ---------- Hero ---------- */
-  .hero{position:relative;color:#fff;padding:40px 0 36px;border-bottom:4px solid var(--lime);background:
+  .hero{position:relative;color:#fff;padding:60px 0 50px;border-bottom:4px solid var(--lime);background:
     radial-gradient(700px 380px at 88% -10%, rgba(182,255,46,.16), transparent 60%),
     radial-gradient(560px 340px at 4% 0%, rgba(163,22,33,.22), transparent 62%),
     radial-gradient(620px 380px at 96% 115%, rgba(29,74,47,.32), transparent 62%),
@@ -139,19 +140,19 @@
   .hero .wrap{position:relative;z-index:1}
   .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.13);border:1px solid rgba(232,196,106,.5);color:var(--lime);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
-  h1{font-family:Archivo,sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.02em;font-size:clamp(30px,4.4vw,46px);margin:0 0 14px;max-width:26ch}
+  h1{font-family:Archivo,sans-serif;font-weight:900;line-height:.98;letter-spacing:-.02em;font-size:clamp(40px,6.6vw,72px);margin:20px 0 16px;max-width:16ch}
   h1 em{font-style:normal;color:var(--lime)}
-  .hero p.lead{font-size:clamp(16.5px,2vw,19px);color:#c9d6f2;max-width:620px;margin:0;line-height:1.55}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hero p.lead{font-size:clamp(17px,2.2vw,21px);color:#c9d6f2;max-width:700px;margin:0;line-height:1.55}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
   .pill{border:1px solid rgba(232,196,106,.28);background:rgba(255,255,255,.06);padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;padding:14px 20px;border-radius:12px;border:1px solid transparent;min-height:50px;cursor:pointer;font-family:Inter,sans-serif}
   .btn-lime{background:var(--lime);color:#071018;box-shadow:0 0 0 1px rgba(201,162,39,.55),0 6px 18px rgba(201,162,39,.18)}
   .btn-lime:hover{background:var(--lime2)}
   .btn-ghost{background:transparent;color:#fff;border-color:rgba(232,196,106,.45)}
   .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
   /* Quick jumps inside the hero — the fastest route anywhere on the page */
-  .hero-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+  .hero-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
   .hero-jumps .hj-label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fb0d0;margin-right:2px}
   .hj{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
   .hj:hover{border-color:var(--lime);color:var(--lime)}
@@ -371,22 +372,6 @@
   .fund-paypal{margin-top:14px !important;font-size:14.5px !important}
   .fund-paypal a{font-weight:700;overflow-wrap:anywhere}
   .fund-close{margin-top:14px !important;font-size:14px !important}
-  .fund-gift{margin-top:16px !important;padding:14px 16px;background:rgba(182,255,46,.10);border:1px solid rgba(182,255,46,.4);border-radius:12px;font-size:14.5px !important}
-  .fund-gift strong{color:var(--text)}
-  @media(prefers-color-scheme:light){.fund-gift{background:#eef7d6;border-color:rgba(90,140,0,.45)}}
-
-  /* Mac Fund thank-you block (Stripe redirect landing) */
-  .fund-thanks{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;scroll-margin-top:150px}
-  @media(max-width:1180px){.fund-thanks{scroll-margin-top:96px}}
-  .fund-thanks::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--lime)}
-  .fund-thanks h3{font-family:Archivo,sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0 0 10px}
-  .fund-thanks p{margin:0;color:var(--muted);font-size:15px;max-width:760px}
-  .fund-thanks .btn{margin-top:16px}
-  .supporters-wall{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:760px}
-  .supporters-wall h4{margin:0 0 12px;font-family:Archivo,sans-serif;font-size:17px}
-  .supporters-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .supporters-list li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
-  .supporters-list li.supporters-empty{color:var(--muted2);font-weight:600;border-style:dashed}
 
   /* ---------- Dialog ---------- */
   dialog{border:0;padding:0;border-radius:20px;max-width:720px;width:calc(100% - 28px);background:var(--panel);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.45)}
@@ -474,8 +459,8 @@
     .search-toggle{flex:0 0 auto;justify-content:center}
     .browse-btn{justify-content:space-between}
     .nav{padding:10px 0 4px;border-top:1px solid rgba(255,255,255,.10);margin-top:10px}
-    .nav a{font-size:16px}
-    .nav a.yt-btn{background:var(--lime)}
+    .nav a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:16px}
+    .nav a.yt-btn{background:var(--lime);border-color:var(--lime)}
 
     /* Search: input and button stack full-width, no iOS auto-zoom */
     .site-search-row{flex-direction:column}
@@ -484,11 +469,11 @@
     .cf-field input,.cf-field textarea{font-size:16px}
 
     /* Hero: tighter, thumb-first */
-    .hero{padding:30px 0 28px}
-    h1{font-size:clamp(28px,8.6vw,36px);margin:0 0 10px}
+    .hero{padding:38px 0 34px}
+    h1{font-size:clamp(34px,10.5vw,44px);margin:16px 0 12px}
     .hero p.lead{font-size:17px}
     .hero-actions .btn{flex:1 1 100%;width:100%}
-    .hero-jumps{gap:7px;margin-top:20px;padding-top:14px}
+    .hero-jumps{gap:7px;margin-top:24px;padding-top:18px}
     .hj{flex:1 1 calc(50% - 7px);justify-content:center;font-size:13.5px;padding:10px 8px}
     .hero-jumps .hj-label{flex:1 1 100%}
 
@@ -1297,19 +1282,9 @@
       </div>
 
       <div class="cat-group" id="cat-ai">
-        <h3 class="cat-head">AI<span class="cat-count">16 videos &amp; stories</span></h3>
+        <h3 class="cat-head">AI<span class="cat-count">15 videos &amp; stories</span></h3>
         <p class="cat-desc">AI news — OpenAI and ChatGPT, Siri AI, and what has actually shipped.</p>
         <div class="grid">
-      <article class="card" data-cat="launch" data-top>
-        <div class="thumb t4"><div class="thumb-top"><span class="badge lime">New story · Dec 2</span><span class="thumb-icon" aria-hidden="true">✦</span></div><div class="thumb-title">Dots Roll Out to Plus</div></div>
-        <div class="card-body">
-          <div class="meta">AI news · Wed, Dec 2, 2026 · OpenAI · ChatGPT · Confirmed</div>
-          <h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3>
-          <p>OpenAI's post today, “Bringing dots to more people in ChatGPT,” rolls dots out to ChatGPT Plus worldwide and expands them across plans — including the EEA, the UK and Switzerland. Dots are included with Plus, Pro and Business with temporarily extended usage, and checkout runs through a new ChatGPT Wallet. No prices were published, and Wallet is US-only for now.</p>
-          <div class="card-foot"><button class="read-btn" data-open="art-chatgpt-dots-plus">Read article</button></div>
-        </div>
-      </article>
-
       <article class="card" data-cat="launch" data-top>
         <div class="thumb t4"><div class="thumb-top"><span class="badge lime">New story · Dec 1</span><span class="thumb-icon" aria-hidden="true">✦</span></div><div class="thumb-title">ChatGPT Finds Movies</div></div>
         <div class="card-body">
@@ -1831,16 +1806,6 @@
     </div>
 
     <div class="art-list" id="art-list">
-
-      <article class="art-row">
-        <div class="grow">
-          <span class="badge lime">New · Dec 2</span>
-          <h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3>
-          <p>OpenAI's post today, “Bringing dots to more people in ChatGPT,” rolls dots out to ChatGPT Plus worldwide and expands them across plans — including the EEA, the UK and Switzerland. Dots are included with Plus, Pro and Business with temporarily extended usage, and checkout runs through a new ChatGPT Wallet. No prices were published, and Wallet is US-only for now.</p>
-          <div class="meta" style="margin-top:8px">AI news · December 2, 2026 · 3 min read</div>
-        </div>
-        <button class="read-btn" data-open="art-chatgpt-dots-plus">Read article</button>
-      </article>
 
       <article class="art-row">
         <div class="grow">
@@ -2864,21 +2829,8 @@
         <a class="amt-btn" href="https://donate.stripe.com/8x2aEY7wC6PY7ak4SQdMI0X" target="_blank" rel="noopener">$100</a>
         <a class="amt-btn custom" href="https://donate.stripe.com/fZu8wQ7wC7U252c0CAdMI0Y" target="_blank" rel="noopener">Custom amount</a>
       </div>
-      <p class="fund-gift"><strong>Every donor gets a thank-you gift:</strong> the No hype. OS wallpaper pack — desktop and phone editions — delivered on the thank-you page right after you donate. Add the name you'd like on our supporters wall in the donation note at checkout.</p>
       <p class="fund-paypal">Prefer PayPal? Donate at <a href="https://www.paypal.com/paypalme/AITechUpdateHQ" target="_blank" rel="noopener">https://www.paypal.com/paypalme/AITechUpdateHQ</a> and mention 'Mac fund' in the note.</p>
       <p class="fund-close">Donations are voluntary and generally non-refundable, per the donation terms below. No hype, no fluff.</p>
-    </div>
-
-    <div class="fund-thanks" id="mac-fund-thanks">
-      <h3>Thank you.</h3>
-      <p>Your donation just moved the Mac Fund bar. Here's your gift — the No hype. OS wallpaper pack, on us:</p>
-      <a class="btn btn-lime" href="assets/nohype-wallpaper-pack.zip" download>Download the wallpaper pack</a>
-      <div class="supporters-wall">
-        <h4>Mac Fund supporters</h4>
-        <ul class="supporters-list">
-          <li class="supporters-empty">Be the first name here.</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -2994,7 +2946,6 @@
 
 <template id="story-preview"><span class="badge dark">Archive · Oct 13, 2026</span><h3>The October 13 Preview</h3><p>The preview video that set this whole run in motion: dark navy slides, the green chip logo, a big white headline with lime highlights — and a closing promise: <em>“We'll cover everything Apple actually announces.”</em></p><p>The follow-up at the top of this page is that promise kept.</p></template>
 
-<template id="art-chatgpt-dots-plus"><span class="badge lime">Confirmed · Wed Dec 2, 2026</span><h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3><p class="art-byline">AI Tech Update — December 2, 2026</p><div class="art-body"><p><strong>Confirmed:</strong> OpenAI published “Bringing dots to more people in ChatGPT” today, December 2, 2026. Dots — OpenAI's proactive personal assistants, first introduced at DevDay in September — are now rolling out to ChatGPT Plus worldwide, with expanded availability across plans to the European Economic Area (EEA), the UK and Switzerland. Dots are now available globally on Plus, Pro, Business Standard and Business Premium, across all ChatGPT Business seat types, and are enabled by default on ChatGPT Enterprise.</p><p><strong>Plans and usage:</strong> dots are included with Plus, Pro and Business plans, with temporarily extended usage. Work a dot starts or manages in Codex or ChatGPT Work counts toward your plan's usage allowance as usual. Enterprise teams can try dots at no additional charge through January 13, 2027; billing begins January 14, 2027.</p><p><strong>Sign-in and checkout:</strong> signing in on a dot's cloud computer is smoother — a dot can use a login saved in your personal 1Password vault or in ChatGPT Password Manager, with your approval. And with your approval, a dot can complete a purchase using ChatGPT Wallet, built in partnership with American Express, Chase, Mastercard and Visa. You review and approve every purchase, and Wallet keeps your actual card details private from both the dot and the business. Wallet is available to ChatGPT Plus and Pro users in the United States only.</p><p><strong>Reaching your dot, and keeping an eye on it:</strong> you can reach a dot in ChatGPT or Slack, call it in ChatGPT or through Apple CarPlay, and text it via iMessage or RCS if you are an eligible Pro user. A new Activity view — tap the dot's profile in the ChatGPT app — shows in-progress and background work across ChatGPT, Slack and text, so you can review results and delete tasks. There is also a new dots Privacy Center, and an updated dots system card on OpenAI's Deployment Safety Hub. A dot getting its own email address is coming soon, and meeting help — notes, private answers and follow-ups — is in development.</p><p><strong>Connections:</strong> with your permission, a dot connects to email and calendar from Google, Microsoft or iCloud, plus Google Drive — and OpenAI points to more than 10,000 plugins in the ChatGPT Plugin directory.</p><p><strong>Mobile app:</strong> an updated ChatGPT mobile experience is also rolling out to all Plus, Pro and Business users — you can pin your favourite features to the tab bar, and there is a new More tab.</p><p><strong>Reported — not confirmed:</strong> Unite.AI reports that an expansion system card names GPT-6.2 Sol as the main model for Plus dots. OpenAI's own post does not name the model powering Plus dots, so that model claim is reported only — it is not confirmed here.</p><p><strong>Prices, plainly:</strong> no prices were published in OpenAI's post, and there are no Canadian figures — nothing to convert. Beyond “included” with the plans above and the Enterprise billing start date, OpenAI published no per-plan dot usage caps. Wallet is US-only for now.</p><p>Source: OpenAI, “Bringing dots to more people in ChatGPT,” openai.com/news, December 2, 2026. Secondary: Unite.AI, December 2, 2026 (model claim only, labelled reported above).</p></div></template>
 <template id="art-chatgpt-movies"><span class="badge lime">Confirmed · Tue Dec 1, 2026</span><h3>ChatGPT Can Now Find Movies and Showtimes Near You (US Only)</h3><p class="art-byline">AI Tech Update — December 1, 2026</p><div class="art-body"><p>OpenAI's ChatGPT release notes for December 1, 2026 add a cinema trip to what ChatGPT search can do: it can now help you find movies playing nearby, compare theatres and showtimes, and open ticket links on the provider's website.</p><p>Ask about a movie, a theatre, or a location and ChatGPT pulls together what's playing and when. No ticket-provider account is needed to search — but ChatGPT does not buy tickets or reserve seats. Purchases happen on Fandango's site, through the link ChatGPT gives you.</p><p>The rollout is gradual and United States only, across ChatGPT Free, Go, and Plus, and when not signed in — and OpenAI notes it may not be available to everyone yet. Canada is not in this rollout as announced.</p></div></template>
 <template id="art-chatgpt-gift-cards"><span class="badge lime">Confirmed · Tue Dec 1, 2026</span><h3>You Can Now Buy ChatGPT Gift Cards Right Inside ChatGPT (US Only)</h3><p class="art-byline">AI Tech Update — December 1, 2026</p><div class="art-body"><p>OpenAI has added a new way to buy digital ChatGPT gift cards: directly inside ChatGPT, alongside the existing retailer options. Per OpenAI's December 1, 2026 release notes and its Help Center guide, the rollout is United States only, on ChatGPT web and desktop, and availability varies by account.</p><p>When "Buy a gift card" appears in Settings, you pick an amount and a design and send the card. The recipient redeems it at chatgpt.com/redeem, and the balance pays for eligible subscription and credit purchases on ChatGPT web only — not for purchases billed through the Apple App Store or Google Play Store.</p><p>The honest fine print: cards are US-dollar-denominated, non-reloadable, and do not expire; the full value redeems to one account and cannot be split or transferred. Retailer cards run from US$15 to US$250. Prices are US dollars as published — there is no Canadian option, and a US card balance cannot pay for purchases billed in another currency, so these do not work for a Canadian-billed account.</p></div></template>
 
