@@ -46,8 +46,6 @@
   .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
   .nav a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;color:#dbe6ff;min-height:44px;display:inline-flex;align-items:center}
   .nav a:hover{color:var(--lime)}
-  .yt-btn{background:var(--lime);color:#071018 !important;font-weight:800}
-  .yt-btn:hover{background:var(--lime2)}
   .nav-toggle{display:none;appearance:none;background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
   .nav-toggle span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
   .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -60,7 +58,6 @@
     .nav{display:none;flex-basis:100%;flex-direction:column;flex-wrap:nowrap;gap:4px;justify-content:flex-start;padding-top:12px}
     .nav.open{display:flex}
     .nav a{display:flex;align-items:center;min-height:48px;padding:12px 14px;font-size:15.5px;border-radius:12px}
-    .nav a.yt-btn{justify-content:center;margin-top:6px}
   }
 
   /* Header actions — Search toggle + Browse sections */
@@ -475,7 +472,6 @@
     .browse-btn{justify-content:space-between}
     .nav{padding:10px 0 4px;border-top:1px solid rgba(255,255,255,.10);margin-top:10px}
     .nav a{font-size:16px}
-    .nav a.yt-btn{background:var(--lime)}
 
     /* Search: input and button stack full-width, no iOS auto-zoom */
     .site-search-row{flex-direction:column}
@@ -775,10 +771,9 @@
   /* ---------- Desktop tidy-up (wide screens only) ----------
      One-row header: slightly tighter nav/action spacing so every item —
      brand, all nav links incl. Merch, Search and Browse sections —
-     sits on a single aligned row. The YouTube button no longer appears
-     in the header bar at these widths; it lives in the hamburger menu
-     (tablet/phone) and in the Browse sections menu instead. Tablet/phone
-     keep the hamburger layout untouched. */
+     sits on a single aligned row. YouTube is not a header button; it
+     lives as a plain text row in the nav menu and in the Browse
+     sections menu. Tablet/phone keep the hamburger layout untouched. */
   @media(min-width:1181px){
     /* Header inner runs wider than the 1200px content column (header
        only) so brand + nav + actions have room to share one row. */
@@ -786,7 +781,9 @@
     .brand{gap:8px;flex:none}
     .nav{flex-wrap:nowrap;gap:0;flex:none;min-width:0}
     .nav a{font-size:13px;padding:8px 5px;white-space:nowrap;flex:none}
-    .nav a.yt-btn{display:none}
+    /* YouTube stays out of the wide header row; it is a plain text row
+       in the hamburger menu (below) and in Browse sections. */
+    .nav a.nav-yt{display:none}
     .header-actions{gap:6px;flex:none}
     .search-toggle{padding:9px 10px;font-size:13.5px;white-space:nowrap}
     .browse-btn{padding:9px 10px;font-size:13.5px}
@@ -808,8 +805,7 @@
       <span><span class="brand-name">AI TECH UPDATE</span><span class="brand-sub" style="display:block">No hype · No fluff</span></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a><a href="https://aitechupdate-merch.netlify.app">Merch</a>
-      <a class="yt-btn" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">▶ YouTube — @AITechUpdateHQ</a>
+      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a><a href="https://aitechupdate-merch.netlify.app">Merch</a><a class="nav-yt" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">YouTube — @AITechUpdateHQ</a>
     </nav>
     <div class="header-actions">
       <button class="search-toggle" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-panel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/></svg><span>Search</span></button>
