@@ -166,7 +166,7 @@
   @media(max-width:1180px){.jumpbar{display:none}}
 
   /* ---------- Explore hub ---------- */
-  .hub{padding:44px 0 6px}
+  .hub{padding:58px 0}
   .hub-head{margin-bottom:18px}
   .hub-head h2{font-size:clamp(24px,3vw,32px)}
   .hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -697,6 +697,70 @@
   .sb-note p{margin:0;color:var(--muted);font-size:14.5px}
   .sb-note p strong{color:var(--text);letter-spacing:.03em}
   @media(max-width:620px){.sb-date{min-width:0}.sb-title{flex-basis:100%;order:4}}
+
+  /* ---------- Support chat widget (self-contained FAQ bot) ---------- */
+  .sc-launcher{position:fixed;right:20px;bottom:20px;z-index:200;display:inline-flex;align-items:center;gap:8px;background:#07182B;color:#fff;border:2px solid #A3E635;border-radius:999px;padding:10px 18px 10px 14px;font:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.38)}
+  .sc-launcher svg{width:22px;height:22px;flex:none}
+  .sc-launcher:hover{background:#0d2242}
+  .sc-launcher:focus-visible{outline:3px solid #A3E635;outline-offset:3px}
+  .sc-panel{position:fixed;right:20px;bottom:84px;z-index:200;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 108px));background:#0a1c33;border:1px solid rgba(163,230,53,.4);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;color:#f4f7ff}
+  .sc-panel[hidden]{display:none}
+  .sc-header{background:#07182B;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:2px solid #A3E635;flex:none}
+  .sc-title{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;letter-spacing:.01em}
+  .sc-close{appearance:none;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#fff;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+  .sc-close:hover{border-color:#A3E635;color:#A3E635}
+  .sc-close:focus-visible{outline:3px solid #A3E635;outline-offset:2px}
+  .sc-thread{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#0a1c33}
+  .sc-msg{max-width:88%;padding:10px 13px;font-size:14.5px;line-height:1.5;overflow-wrap:break-word}
+  .sc-msg-bot{align-self:flex-start;background:#132c52;color:#eef3ff;border-radius:14px 14px 14px 4px}
+  .sc-msg-user{align-self:flex-end;background:#A3E635;color:#07182B;font-weight:500;border-radius:14px 14px 4px 14px}
+  .sc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .sc-link{display:inline-block;border:1.5px solid #A3E635;color:#A3E635;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none}
+  .sc-link:hover{background:#A3E635;color:#07182B}
+  .sc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 2px;border-top:1px solid rgba(255,255,255,.1);background:#0a1c33;flex:none}
+  .sc-chip{appearance:none;background:transparent;border:1px solid rgba(163,230,53,.65);color:#A3E635;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer}
+  .sc-chip:hover{background:rgba(163,230,53,.16)}
+  .sc-chip:focus-visible{outline:2px solid #A3E635;outline-offset:2px}
+  .sc-form{display:flex;gap:8px;padding:10px 12px 12px;background:#0a1c33;flex:none}
+  .sc-input{flex:1;min-width:0;background:#07182B;border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:15px}
+  .sc-input::placeholder{color:#8fa3c4}
+  .sc-input:focus{outline:2px solid #A3E635;outline-offset:0;border-color:#A3E635}
+  .sc-send{appearance:none;background:#A3E635;color:#07182B;border:none;border-radius:10px;padding:10px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;flex:none}
+  .sc-send:hover{background:#bcf451}
+  .sc-send:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @media(max-width:480px){
+    /* Compact launcher, raised into the empty band between the hero's
+       "Watch the latest video" button and the JUMP TO pill row, so in the
+       initial phone view it never covers the "All videos & stories" pill
+       (or any other jump pill) while still showing the icon + "Support". */
+    .sc-launcher{right:12px;bottom:60px;padding:5px 9px 5px 7px;font-size:12px;gap:4px;border-radius:999px}
+    .sc-launcher svg{width:15px;height:15px}
+    .sc-panel{right:12px;left:12px;width:auto;bottom:98px;height:min(560px,calc(100dvh - 122px))}
+  }
+
+  /* ---------- Desktop tidy-up (wide screens only) ----------
+     One-row header: slightly tighter nav/action spacing so every item —
+     brand, all nav links incl. Merch, the YouTube button, Search and
+     Browse sections — sits on a single aligned row instead of the
+     YouTube button wrapping onto a row of its own. Tablet/phone keep
+     the hamburger layout untouched. */
+  @media(min-width:1181px){
+    /* Header inner runs wider than the 1200px content column (header
+       only) so brand + nav + actions have room to share one row. */
+    .topbar-in{flex-wrap:nowrap;max-width:1440px;padding-left:18px;padding-right:18px;gap:8px}
+    .brand{gap:8px;flex:none}
+    .nav{flex-wrap:nowrap;gap:0;flex:none;min-width:0}
+    .nav a{font-size:13px;padding:8px 5px;white-space:nowrap;flex:none}
+    .nav a.yt-btn{padding:8px 10px}
+    .header-actions{gap:6px;flex:none}
+    .search-toggle{padding:9px 10px;font-size:13.5px;white-space:nowrap}
+    .browse-btn{padding:9px 10px;font-size:13.5px}
+    .browse-btn-current{max-width:90px}
+  }
+
+  /* Footer trust badge — the channel's own mark, no third-party seal */
+  .foot-trust{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);font-weight:700;font-size:14px;color:#dbe6ff}
+  .foot-trust svg{flex:none}
 </style>
 </head>
 <body>
@@ -709,7 +773,7 @@
       <span><span class="brand-name">AI TECH UPDATE</span><span class="brand-sub" style="display:block">No hype · No fluff</span></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main">
-      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a>
+      <a href="#watch">Latest video</a><a href="#latest">All videos</a><a href="#playlists">Playlists</a><a href="#articles">Articles</a><a href="#scoreboard">Scoreboard</a><a href="#members">Members</a><a href="https://aitechupdate-merch.netlify.app" target="_blank" rel="noopener">Merch</a>
       <a class="yt-btn" href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">▶ YouTube — @AITechUpdateHQ</a>
     </nav>
     <div class="header-actions">
@@ -768,7 +832,7 @@
     <h1>Apple, AI &amp; the smart home.<br><em>Straight up.</em></h1>
     <p class="lead">The website for the <strong>AI Tech Update</strong> YouTube channel. Every video, launch and rumour from the comeback slate — posted here with Canadian pricing, clear dates, and rumours labelled as rumours.</p>
     <div class="hero-meta">
-      <span class="pill">🇨🇦 All prices in CAD</span><span class="pill">62 videos · 2,735 views · 3 subscribers — as of December 2, 2026</span>
+      <span class="pill">🇨🇦 All prices in CAD</span><span class="pill">62 videos · 2,740 views · 3 subscribers — as of December 2, 2026</span>
     </div>
     <div class="hero-actions">
       <a class="btn btn-lime" href="#watch">Watch the latest video ↓</a>
@@ -806,7 +870,7 @@
 <main class="wrap" id="main-content">
 
   <!-- RECENT — newest stories & videos, filterable -->
-  <section id="recent" style="padding-top:44px">
+  <section id="recent">
     <div class="sec-head">
       <div><h2>Recent — <span>newest first</span></h2><p class="sec-sub">The newest stories and videos from across the whole site, in date order. Tap a category to narrow the list to just that kind of story — tap “All” to see everything again.</p></div>
       <div class="filters" role="group" aria-label="Filter recent stories by category">
@@ -1297,9 +1361,19 @@
       </div>
 
       <div class="cat-group" id="cat-ai">
-        <h3 class="cat-head">AI<span class="cat-count">15 videos &amp; stories</span></h3>
+        <h3 class="cat-head">AI<span class="cat-count">16 videos &amp; stories</span></h3>
         <p class="cat-desc">AI news — OpenAI and ChatGPT, Siri AI, and what has actually shipped.</p>
         <div class="grid">
+      <article class="card" data-cat="launch" data-top>
+        <div class="thumb t4"><div class="thumb-top"><span class="badge lime">New story · Dec 2</span><span class="thumb-icon" aria-hidden="true">✦</span></div><div class="thumb-title">Dots Roll Out to Plus</div></div>
+        <div class="card-body">
+          <div class="meta">AI news · Wed, Dec 2, 2026 · OpenAI · ChatGPT · Confirmed</div>
+          <h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3>
+          <p>OpenAI's post today, “Bringing dots to more people in ChatGPT,” rolls dots out to ChatGPT Plus worldwide and expands them across plans — including the EEA, the UK and Switzerland. Dots are included with Plus, Pro and Business with temporarily extended usage, and checkout runs through a new ChatGPT Wallet. No prices were published, and Wallet is US-only for now.</p>
+          <div class="card-foot"><button class="read-btn" data-open="art-chatgpt-dots-plus">Read article</button></div>
+        </div>
+      </article>
+
       <article class="card" data-cat="launch" data-top>
         <div class="thumb t4"><div class="thumb-top"><span class="badge lime">New story · Dec 1</span><span class="thumb-icon" aria-hidden="true">✦</span></div><div class="thumb-title">ChatGPT Finds Movies</div></div>
         <div class="card-body">
@@ -1821,6 +1895,16 @@
     </div>
 
     <div class="art-list" id="art-list">
+
+      <article class="art-row">
+        <div class="grow">
+          <span class="badge lime">New · Dec 2</span>
+          <h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3>
+          <p>OpenAI's post today, “Bringing dots to more people in ChatGPT,” rolls dots out to ChatGPT Plus worldwide and expands them across plans — including the EEA, the UK and Switzerland. Dots are included with Plus, Pro and Business with temporarily extended usage, and checkout runs through a new ChatGPT Wallet. No prices were published, and Wallet is US-only for now.</p>
+          <div class="meta" style="margin-top:8px">AI news · December 2, 2026 · 3 min read</div>
+        </div>
+        <button class="read-btn" data-open="art-chatgpt-dots-plus">Read article</button>
+      </article>
 
       <article class="art-row">
         <div class="grow">
@@ -2473,7 +2557,7 @@
         <img class="logo logo-lg" src="assets/logo.svg" alt="AI Tech Update channel logo: a lime-green rounded square with a dark navy microchip outline and a play button in the centre" width="46" height="46">
         <span class="badge lime">About the channel</span>
         <h3>AI Tech Update</h3>
-        <p>Apple, AI and smart-home news — covered straight. Canadian pricing by default, dates checked, and rumours always labelled as rumours. If we promise a follow-up, it gets posted here and on YouTube. The channel stands at 62 videos, 2,735 views and 3 subscribers as of December 2, 2026.</p>
+        <p>Apple, AI and smart-home news — covered straight. Canadian pricing by default, dates checked, and rumours always labelled as rumours. If we promise a follow-up, it gets posted here and on YouTube. The channel stands at 62 videos, 2,740 views and 3 subscribers as of December 2, 2026.</p>
       </div>
       <div class="feat-side">
         <h4>The house rules</h4>
@@ -2939,6 +3023,10 @@
     <span><a href="#watch">Latest video</a> · <a href="#latest">Videos</a> · <a href="#playlists">Playlists</a> · <a href="#articles">Articles</a> · <a href="#schedule">Schedule</a> · <a href="#prices">Prices</a> · <a href="#about">About</a> · <a href="#members">Members</a> · <a href="#support">Support</a> · <a href="#privacy">Privacy &amp; Terms</a> · <a href="#top">Back to top ↑</a></span>
     <span><a href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">YouTube @AITechUpdateHQ ↗</a> · Updated November 30, 2026</span>
   </div>
+  <div class="wrap foot-trust">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.6v5.2c0 4.6-3 7.6-7 9.2-4-1.6-7-4.6-7-9.2V5.6L12 3z"/><path d="M9 11.6l2.2 2.2 4.2-4.2"/></svg>
+    <span>Trusted — independent &amp; audience-supported</span>
+  </div>
 </footer>
 
 <button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
@@ -2974,6 +3062,7 @@
 
 <template id="story-preview"><span class="badge dark">Archive · Oct 13, 2026</span><h3>The October 13 Preview</h3><p>The preview video that set this whole run in motion: dark navy slides, the green chip logo, a big white headline with lime highlights — and a closing promise: <em>“We'll cover everything Apple actually announces.”</em></p><p>The follow-up at the top of this page is that promise kept.</p></template>
 
+<template id="art-chatgpt-dots-plus"><span class="badge lime">Confirmed · Wed Dec 2, 2026</span><h3>ChatGPT Dots Roll Out to Plus Worldwide — and ChatGPT Wallet Is Real</h3><p class="art-byline">AI Tech Update — December 2, 2026</p><div class="art-body"><p><strong>Confirmed:</strong> OpenAI published “Bringing dots to more people in ChatGPT” today, December 2, 2026. Dots — OpenAI's proactive personal assistants, first introduced at DevDay in September — are now rolling out to ChatGPT Plus worldwide, with expanded availability across plans to the European Economic Area (EEA), the UK and Switzerland. Dots are now available globally on Plus, Pro, Business Standard and Business Premium, across all ChatGPT Business seat types, and are enabled by default on ChatGPT Enterprise.</p><p><strong>Plans and usage:</strong> dots are included with Plus, Pro and Business plans, with temporarily extended usage. Work a dot starts or manages in Codex or ChatGPT Work counts toward your plan's usage allowance as usual. Enterprise teams can try dots at no additional charge through January 13, 2027; billing begins January 14, 2027.</p><p><strong>Sign-in and checkout:</strong> signing in on a dot's cloud computer is smoother — a dot can use a login saved in your personal 1Password vault or in ChatGPT Password Manager, with your approval. And with your approval, a dot can complete a purchase using ChatGPT Wallet, built in partnership with American Express, Chase, Mastercard and Visa. You review and approve every purchase, and Wallet keeps your actual card details private from both the dot and the business. Wallet is available to ChatGPT Plus and Pro users in the United States only.</p><p><strong>Reaching your dot, and keeping an eye on it:</strong> you can reach a dot in ChatGPT or Slack, call it in ChatGPT or through Apple CarPlay, and text it via iMessage or RCS if you are an eligible Pro user. A new Activity view — tap the dot's profile in the ChatGPT app — shows in-progress and background work across ChatGPT, Slack and text, so you can review results and delete tasks. There is also a new dots Privacy Center, and an updated dots system card on OpenAI's Deployment Safety Hub. A dot getting its own email address is coming soon, and meeting help — notes, private answers and follow-ups — is in development.</p><p><strong>Connections:</strong> with your permission, a dot connects to email and calendar from Google, Microsoft or iCloud, plus Google Drive — and OpenAI points to more than 10,000 plugins in the ChatGPT Plugin directory.</p><p><strong>Mobile app:</strong> an updated ChatGPT mobile experience is also rolling out to all Plus, Pro and Business users — you can pin your favourite features to the tab bar, and there is a new More tab.</p><p><strong>Reported — not confirmed:</strong> Unite.AI reports that an expansion system card names GPT-6.2 Sol as the main model for Plus dots. OpenAI's own post does not name the model powering Plus dots, so that model claim is reported only — it is not confirmed here.</p><p><strong>Prices, plainly:</strong> no prices were published in OpenAI's post, and there are no Canadian figures — nothing to convert. Beyond “included” with the plans above and the Enterprise billing start date, OpenAI published no per-plan dot usage caps. Wallet is US-only for now.</p><p>Source: OpenAI, “Bringing dots to more people in ChatGPT,” openai.com/news, December 2, 2026. Secondary: Unite.AI, December 2, 2026 (model claim only, labelled reported above).</p></div></template>
 <template id="art-chatgpt-movies"><span class="badge lime">Confirmed · Tue Dec 1, 2026</span><h3>ChatGPT Can Now Find Movies and Showtimes Near You (US Only)</h3><p class="art-byline">AI Tech Update — December 1, 2026</p><div class="art-body"><p>OpenAI's ChatGPT release notes for December 1, 2026 add a cinema trip to what ChatGPT search can do: it can now help you find movies playing nearby, compare theatres and showtimes, and open ticket links on the provider's website.</p><p>Ask about a movie, a theatre, or a location and ChatGPT pulls together what's playing and when. No ticket-provider account is needed to search — but ChatGPT does not buy tickets or reserve seats. Purchases happen on Fandango's site, through the link ChatGPT gives you.</p><p>The rollout is gradual and United States only, across ChatGPT Free, Go, and Plus, and when not signed in — and OpenAI notes it may not be available to everyone yet. Canada is not in this rollout as announced.</p></div></template>
 <template id="art-chatgpt-gift-cards"><span class="badge lime">Confirmed · Tue Dec 1, 2026</span><h3>You Can Now Buy ChatGPT Gift Cards Right Inside ChatGPT (US Only)</h3><p class="art-byline">AI Tech Update — December 1, 2026</p><div class="art-body"><p>OpenAI has added a new way to buy digital ChatGPT gift cards: directly inside ChatGPT, alongside the existing retailer options. Per OpenAI's December 1, 2026 release notes and its Help Center guide, the rollout is United States only, on ChatGPT web and desktop, and availability varies by account.</p><p>When "Buy a gift card" appears in Settings, you pick an amount and a design and send the card. The recipient redeems it at chatgpt.com/redeem, and the balance pays for eligible subscription and credit purchases on ChatGPT web only — not for purchases billed through the Apple App Store or Google Play Store.</p><p>The honest fine print: cards are US-dollar-denominated, non-reloadable, and do not expire; the full value redeems to one account and cannot be split or transferred. Retailer cards run from US$15 to US$250. Prices are US dollars as published — there is no Canadian option, and a US card balance cannot pay for purchases billed in another currency, so these do not work for a Canadian-billed account.</p></div></template>
 
@@ -3847,6 +3936,136 @@
     var ht=$(hid);
     if(ht&&ht.tagName==='TEMPLATE'&&registry[hid]) openItem(hid);
   }
+})();
+</script>
+
+<!-- Support chat widget: self-contained FAQ bot (no external calls) -->
+<button type="button" class="sc-launcher" id="sc-launcher" aria-label="Open support chat" aria-expanded="false" aria-controls="sc-panel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  <span>Support</span>
+</button>
+<div class="sc-panel" id="sc-panel" role="dialog" aria-label="AI Tech Update Support chat" hidden>
+  <div class="sc-header">
+    <span class="sc-title">AI Tech Update Support</span>
+    <button type="button" class="sc-close" id="sc-close" aria-label="Close support chat">&times;</button>
+  </div>
+  <div class="sc-thread" id="sc-thread" aria-live="polite"></div>
+  <div class="sc-chips" id="sc-chips"></div>
+  <form class="sc-form" id="sc-form">
+    <input type="text" class="sc-input" id="sc-input" placeholder="Type your question…" autocomplete="off" aria-label="Type your question" />
+    <button type="submit" class="sc-send">Send</button>
+  </form>
+</div>
+<script>
+(function(){
+  var KB = {"botName":"AI Tech Update Support","greeting":"Hi, I'm the AI Tech Update support bot. I answer from our published info only — no hype, no fluff. Pick a topic below, or type your question.","fallback":"I don't have that one — I only answer from our published info, and I'd rather say so than guess. To reach a human, message us on Instagram, Threads, or Facebook. For No hype. OS, use Kickstarter messaging or our social channels — project emails sent outside those channels aren't answered.","topics":[{"id":"greeting","title":"Hello","chip":null,"keywords":["hi","hello","hey","good morning","good afternoon","good evening","yo"],"answer":"Hi there. Ask me about merch orders, shipping and tracking, the app, Plus, donations, or the No hype. OS Kickstarter — or tap a topic below.","links":[]},{"id":"merch-ordering","title":"How merch ordering works","chip":"Ordering merch","keywords":["order","buy","purchase","merch","store","shop","checkout","cart","made to order","printful","shirt","tee","hoodie","mug","how do i order","how to order","how ordering works"],"answer":"You order from our merch store, and everything is made to order and fulfilled by Printful once you check out securely through Stripe. Prices are in Canadian dollars. Add what you like to the cart, and the checkout shows your exact total before you pay.","links":[{"label":"Visit the merch store","url":"https://aitechupdate-merch.netlify.app"}]},{"id":"merch-shipping-tracking","title":"Merch shipping and tracking","chip":"Shipping & tracking","keywords":["shipping","ship","delivery","deliver","tracking","track","track my order","where is my order","postage","shipping cost","shipping price","how long","arrive","parcel","package"],"answer":"Shipping is charged at Printful's actual rates for your address, shown at checkout before you pay — no flat-rate surprises. Every order includes tracking: when your order ships, your tracking link is emailed to you automatically.","links":[{"label":"Visit the merch store","url":"https://aitechupdate-merch.netlify.app"}]},{"id":"merch-discount","title":"Discount code","chip":"Discount code","keywords":["discount","promo","coupon","code","nohype10","sale","10%","10 percent","offer","deal"],"answer":"Use the code NOHYPE10 at checkout for 10% off your next order. Enter it in the store's checkout — all prices are in Canadian dollars.","links":[{"label":"Visit the merch store","url":"https://aitechupdate-merch.netlify.app"}]},{"id":"merch-returns","title":"Returns and order problems","chip":"Order problems","keywords":["return","refund","exchange","wrong size","wrong item","damaged","broken","faulty","problem with my order","order problem","missing","never arrived","cancel my order","cancellation"],"answer":"Sorry something's not right. Message us through the merch store's contact options or any of our social channels with your order details, and we'll sort it out with you from there. For No hype. OS questions, please use Kickstarter messaging instead.","links":[{"label":"Message us on Instagram","url":"https://www.instagram.com/aitechupdatehq"},{"label":"Visit the merch store","url":"https://aitechupdate-merch.netlify.app"}]},{"id":"app-about","title":"About the AI Tech Update app","chip":"The app","keywords":["app","ios","iphone","ipad","android","mobile app","application","what is the app","platforms","download the app"],"answer":"The AI Tech Update app brings the channel's tech news to your phone — the same stories from our feed, with confirmed facts and rumours clearly labelled. It's on iOS now, and an Android version is in development.","links":[]},{"id":"app-install","title":"Installing the app (testers)","chip":null,"keywords":["install","testflight","tester","testing","install link","link expired","diawi","beta","how do i install","get the app","download link"],"answer":"The app is in testing at the moment, and testers receive a direct install link from us by email. Open the link in Safari on your iPhone and tap Install. If your link has expired — they do time out — message us and we'll send a fresh one.","links":[]},{"id":"app-plus","title":"AI Tech Update Plus","chip":"Plus membership","keywords":["plus","subscription","subscribe","membership","member","premium","supporter","price of plus","how much is plus","cancel subscription","cost"],"answer":"AI Tech Update Plus is our supporter subscription: CA$4.99 a month. It carries the Supporter badge in the app today, and more supporter extras will be added over time — we'll only ever list ones that actually exist. You subscribe through your Apple ID and can cancel anytime in your Apple ID subscription settings.","links":[]},{"id":"app-account","title":"App accounts, sign-in and feedback","chip":"Account & sign-in","keywords":["sign in","log in","login","account","apple sign in","google sign in","email sign in","password","delete account","delete my account","remove account","feedback","report a bug","bug","profile"],"answer":"You can sign in to the app with Apple, Google, or email and password. If you ever want to remove your account, there's a Delete Account option right in the app. And if something isn't working, you can send feedback from inside the app — it comes straight to us.","links":[]},{"id":"donations","title":"Donations and supporting the channel","chip":"Donate","keywords":["donate","donation","support the channel","tip","paypal","stripe donation","give money","contribute","sponsor"],"answer":"AI Tech Update is independent and audience-supported — no sponsors and no paid placements. You can donate once by card or Apple Pay through our Stripe page, or with PayPal. Thank you — it genuinely keeps the channel going.","links":[{"label":"Donate by card or Apple Pay (Stripe)","url":"https://donate.stripe.com/28E5kE5oueiq66g852dMI00"},{"label":"Donate with PayPal","url":"https://www.paypal.com/paypalme/AITechUpdateHQ"}]},{"id":"mac-fund","title":"Build Mac Fund","chip":null,"keywords":["mac fund","build mac","mac mini","mac","fund","wallpaper pack","wallpapers","computer fund"],"answer":"The Build Mac Fund is collecting toward a Mac mini (M4, 24GB memory, 512GB storage) for local app and OS builds — the target is $1,530 CAD including tax. Everyone who donates to the fund gets the No hype. OS wallpaper pack as a thank-you. You can chip in through the fund panel on our website.","links":[{"label":"Build Mac Fund on our website","url":"https://aitechupdate.ca"}]},{"id":"kickstarter","title":"The No hype. OS Kickstarter","chip":"Kickstarter","keywords":["kickstarter","campaign","pledge","back the project","backer","goal","funding","when does it end","deadline"],"answer":"No hype. OS is live on Kickstarter with a CA$30,000 goal, ending Thursday, January 28, 2027 at 5:44 p.m. EST. Rewards run from $10 (Supporter) and $25 (Early Backer) up through $100 (Installer Kit), $250 (Patron), $500 (Lifetime Founder) and $1,000 (Executive Founder) — all in Canadian dollars.","links":[{"label":"View the Kickstarter campaign","url":"https://www.kickstarter.com/projects/ai-tech-update/no-hype-os-no-hype-no-fluff"}]},{"id":"kickstarter-rewards","title":"Kickstarter rewards and stretch goals","chip":null,"keywords":["reward","rewards","tier","tiers","perk","perks","what do i get","supporter","early backer","founder","installer kit","patron","executive","stretch","stretch goal","stretch goals"],"answer":"The rewards, all in CAD: $10 Supporter gets the wallpaper pack; $25 Early Backer gets lifetime early access; $50 Founder gets a sticker pack; $100 Installer Kit gets a lime USB installer and guide; $250 Patron gets a 1-on-1 install session and a roadmap vote; $500 Lifetime Founder gets a merch bundle and roadmap input; $1,000 Executive Founder gets first right to the No hype. Phone if the stretch goal hits. Digital rewards land July 2027 and physical ones August 2027. Stretch goals: $50,000 finishes the mobile edition, and $80,000 funds an original 250-unit No hype. Phone batch.","links":[{"label":"View the Kickstarter campaign","url":"https://www.kickstarter.com/projects/ai-tech-update/no-hype-os-no-hype-no-fluff"}]},{"id":"nohype-os","title":"What No hype. OS is","chip":"No hype. OS","keywords":["no hype os","nohype","operating system","linux","os","debian","kde","computer os","what is no hype","no hype. os"],"answer":"No hype. OS is our own custom Linux operating system — Debian-based with a KDE desktop, our own navy-and-lime design, and only our own artwork throughout. The idea is simple: a clean system with no hype and no fluff. It's being funded through Kickstarter, and the desktop edition is the current focus.","links":[{"label":"View the Kickstarter campaign","url":"https://www.kickstarter.com/projects/ai-tech-update/no-hype-os-no-hype-no-fluff"}]},{"id":"channel","title":"The channel and website","chip":null,"keywords":["youtube","channel","videos","watch","website","articles","news","who are you","about the channel","subscribe on youtube"],"answer":"AI Tech Update is our YouTube channel: tech news with confirmed facts and rumours clearly labelled, and Canadian pricing first. Every video also lands on our website, aitechupdate.ca, with its own written article.","links":[{"label":"AI Tech Update on YouTube","url":"https://www.youtube.com/@AITechUpdateHQ"},{"label":"aitechupdate.ca","url":"https://aitechupdate.ca"}]},{"id":"contact","title":"How to reach a human","chip":"Contact a human","keywords":["contact","human","person","talk to someone","email","message","reach you","get in touch","help from a person","real person","social media","instagram","threads","facebook"],"answer":"To reach a human, message us on Instagram, Threads, or Facebook — we read those. One exception: for No hype. OS and the Kickstarter, contact only works through Kickstarter messaging or our social channels — emails about the project sent outside those channels aren't answered, due to platform restrictions.","links":[{"label":"Instagram","url":"https://www.instagram.com/aitechupdatehq"},{"label":"Threads","url":"https://www.threads.net/@aitechupdatehq"},{"label":"Facebook","url":"https://www.facebook.com/61596309730750"},{"label":"Kickstarter messaging (for No hype. OS)","url":"https://www.kickstarter.com/projects/ai-tech-update/no-hype-os-no-hype-no-fluff"}]}]};
+
+  var launcher=document.getElementById('sc-launcher');
+  var panel=document.getElementById('sc-panel');
+  var closeBtn=document.getElementById('sc-close');
+  var thread=document.getElementById('sc-thread');
+  var chipsRow=document.getElementById('sc-chips');
+  var form=document.getElementById('sc-form');
+  var input=document.getElementById('sc-input');
+  var greeted=false;
+
+  function scrollDown(){ thread.scrollTop=thread.scrollHeight; }
+
+  function addUser(text){
+    var d=document.createElement('div');
+    d.className='sc-msg sc-msg-user';
+    d.textContent=text;
+    thread.appendChild(d);
+    scrollDown();
+  }
+
+  function addBot(text,links){
+    var wrap=document.createElement('div');
+    wrap.className='sc-msg sc-msg-bot';
+    var body=document.createElement('div');
+    body.textContent=text;
+    wrap.appendChild(body);
+    if(links&&links.length){
+      var lw=document.createElement('div');
+      lw.className='sc-links';
+      links.forEach(function(l){
+        var a=document.createElement('a');
+        a.className='sc-link';
+        a.href=l.url;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.textContent=l.label;
+        lw.appendChild(a);
+      });
+      wrap.appendChild(lw);
+    }
+    thread.appendChild(wrap);
+    scrollDown();
+  }
+
+  KB.topics.forEach(function(t){
+    if(!t.chip) return;
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='sc-chip';
+    b.textContent=t.chip;
+    b.addEventListener('click',function(){
+      addUser(t.chip);
+      addBot(t.answer,t.links);
+    });
+    chipsRow.appendChild(b);
+  });
+
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  function matchTopic(raw){
+    var text=' '+raw.toLowerCase()+' ';
+    var best=null,bestScore=0;
+    KB.topics.forEach(function(t){
+      var score=0;
+      t.keywords.forEach(function(kw){
+        var k=kw.toLowerCase();
+        if(k.indexOf(' ')>-1){
+          if(text.indexOf(k)>-1) score+=2;
+        }else{
+          var re=new RegExp('(^|[^a-z0-9])'+escRe(k)+'([^a-z0-9]|$)');
+          if(re.test(text)) score+=1;
+        }
+      });
+      if(score>bestScore){ bestScore=score; best=t; }
+    });
+    return bestScore>0?best:null;
+  }
+
+  function openPanel(){
+    panel.hidden=false;
+    launcher.setAttribute('aria-expanded','true');
+    if(!greeted){ greeted=true; addBot(KB.greeting,[]); }
+    input.focus();
+  }
+  function closePanel(){
+    panel.hidden=true;
+    launcher.setAttribute('aria-expanded','false');
+    launcher.focus();
+  }
+  launcher.addEventListener('click',function(){
+    if(panel.hidden) openPanel(); else closePanel();
+  });
+  closeBtn.addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!panel.hidden) closePanel();
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=input.value.trim();
+    if(!q) return;
+    input.value='';
+    addUser(q);
+    var t=matchTopic(q);
+    if(t) addBot(t.answer,t.links);
+    else addBot(KB.fallback,[]);
+    input.focus();
+  });
 })();
 </script>
 </body>
