@@ -2981,10 +2981,10 @@
       <p>Every AI Tech Update app build currently runs on rented cloud Macs — one build this week waited 42 minutes in a queue before it even started. A Mac mini on the desk ends that: builds in minutes instead of hours of waiting, faster app updates, and more room for the bigger No hype. OS work.</p>
       <p class="fund-target">Target: $1,530 CAD — a Mac mini (M4, 24GB memory, 512GB) plus tax.</p>
       <div class="fund-progress">
-        <div class="fund-progress-label"><span>$0 raised of $1,530 CAD</span><span class="fund-pct">0%</span></div>
-        <div class="fund-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD"><div class="fund-bar-fill"></div></div>
+        <div class="fund-progress-label"><span id="macfund-raised-label">$0 raised of $1,530 CAD</span><span class="fund-pct" id="macfund-pct">0%</span></div>
+        <div class="fund-bar" id="macfund-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD"><div class="fund-bar-fill" id="macfund-bar-fill"></div></div>
       </div>
-      <p class="fund-note">Progress is counted only from the fund's own donation links below, and the purchase receipt gets posted here when the Mac is bought.</p>
+      <p class="fund-note">Progress is counted only from the fund's own donation links below — the bar and the supporters wall update automatically as donations land — and the purchase receipt gets posted here when the Mac is bought.</p>
       <div class="amt-grid">
         <a class="amt-btn" href="https://donate.stripe.com/cNi14odV03DMamwetqdMI0U" target="_blank" rel="noopener">$10</a>
         <a class="amt-btn" href="https://donate.stripe.com/aFa9AU2cia2a66gbhedMI0V" target="_blank" rel="noopener">$25</a>
@@ -2992,20 +2992,21 @@
         <a class="amt-btn" href="https://donate.stripe.com/8x2aEY7wC6PY7ak4SQdMI0X" target="_blank" rel="noopener">$100</a>
         <a class="amt-btn custom" href="https://donate.stripe.com/fZu8wQ7wC7U252c0CAdMI0Y" target="_blank" rel="noopener">Custom amount</a>
       </div>
-      <p class="fund-gift"><strong>Every donor gets a thank-you gift:</strong> the No hype. OS wallpaper pack — desktop and phone editions — delivered on the thank-you page right after you donate. Add the name you'd like on our supporters wall in the donation note at checkout.</p>
+      <p class="fund-gift"><strong>Every donor gets a thank-you gift:</strong> the No hype. OS wallpaper pack — desktop and phone editions — on the thank-you page right after you donate, and the download link also arrives by email. Add the name you'd like on our supporters wall in the name field at checkout — it appears on the wall automatically.</p>
       <p class="fund-paypal">Prefer PayPal? Donate at <a href="https://www.paypal.com/paypalme/AITechUpdateHQ" target="_blank" rel="noopener">https://www.paypal.com/paypalme/AITechUpdateHQ</a> and mention 'Mac fund' in the note.</p>
       <p class="fund-close">Donations are voluntary and generally non-refundable, per the donation terms below. No hype, no fluff.</p>
     </div>
 
     <div class="fund-thanks" id="mac-fund-thanks">
       <h3>Thank you.</h3>
-      <p>Your donation just moved the Mac Fund bar. Here's your gift — the No hype. OS wallpaper pack, on us:</p>
+      <p>Your donation just moved the Mac Fund bar. Here's your gift — the No hype. OS wallpaper pack, on us (the download link is also on its way to your email):</p>
       <a class="btn btn-lime" href="assets/nohype-wallpaper-pack.zip" download>Download the wallpaper pack</a>
       <div class="supporters-wall">
         <h4>Mac Fund supporters</h4>
-        <ul class="supporters-list">
+        <ul class="supporters-list" id="macfund-supporters">
           <li class="supporters-empty">Be the first name here.</li>
         </ul>
+        <p class="fund-note">Your name joins this wall automatically — give it a minute after donating, then refresh.</p>
       </div>
     </div>
   </section>
@@ -4177,6 +4178,47 @@
     else addBot(KB.fallback,[]);
     try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
   });
+})();
+</script>
+<script>
+(function(){
+  /* ===== Build Mac Fund — live supporters wall + progress =====
+     Reads public.macfund_supporters (written by the macfund-webhook
+     Edge Function the moment a Stripe fund donation completes) with
+     the site's publishable key. Renders the wall and the progress
+     bar; on any failure the static $0 / "Be the first name here"
+     markup simply stays. */
+  var SB='https://basxgjldmehvfoduhhfy.supabase.co';
+  var KEY='sb_publishable_Pp__XNM_5IRsggE_YT5bMA_RhgXcTsH';
+  var TARGET_CENTS=153000;
+  function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }
+  function money(cents){ return '$'+(cents/100).toLocaleString('en-CA',{minimumFractionDigits:0,maximumFractionDigits:(cents%100===0?0:2)}); }
+  fetch(SB+'/rest/v1/macfund_supporters?select=display_name,amount_cents,created_at&order=created_at.asc',{
+    headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}
+  }).then(function(r){ return r.ok?r.json():null; }).then(function(rows){
+    if(!rows) return;
+    var total=0, i, li;
+    var list=document.getElementById('macfund-supporters');
+    if(list && rows.length){
+      list.innerHTML='';
+      for(i=0;i<rows.length;i++){
+        li=document.createElement('li');
+        li.innerHTML=esc(rows[i].display_name);
+        list.appendChild(li);
+      }
+    }
+    for(i=0;i<rows.length;i++){ total+=Number(rows[i].amount_cents)||0; }
+    var label=document.getElementById('macfund-raised-label');
+    var pct=document.getElementById('macfund-pct');
+    var bar=document.getElementById('macfund-bar');
+    var fill=document.getElementById('macfund-bar-fill');
+    var p=Math.min(100,Math.round(total/TARGET_CENTS*1000)/10);
+    var text=money(total)+' raised of $1,530 CAD';
+    if(label) label.textContent=text;
+    if(pct) pct.textContent=(p%1===0?String(Math.round(p)):String(p))+'%';
+    if(fill) fill.style.width=p+'%';
+    if(bar){ bar.setAttribute('aria-valuenow',String(Math.round(total/100))); bar.setAttribute('aria-valuetext',text); }
+  }).catch(function(){});
 })();
 </script>
 </body>
