@@ -1,0 +1,257 @@
+openapi: 3.0.3
+info:
+  title: AI Tech Update YouTube API
+  version: 2.0.0
+  description: >
+    Raw REST API for the AI Tech Update YouTube channel (@AITechUpdateHQ,
+    channel UCB4weQZ8aSbdLg4b2MUA0Wg, Canada). Wraps the official YouTube
+    Data API v3 only — no scraping. Reads return public channel data.
+    Writes act only on the channel owner's own channel and additionally
+    require the owner's OAuth approval server-side (scopes
+    youtube.upload + youtube.force-ssl). New uploads and playlists
+    default to private. YouTube API quota: 10,000 units/day total.
+servers:
+  - url: https://ai-tech-update-connector.onrender.com
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/channel:
+    get:
+      operationId: getChannelInfo
+      summary: Channel profile, statistics and uploads playlist (1 quota unit)
+      responses: { "200": { description: YouTube channels.list response }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos:
+    get:
+      operationId: listChannelVideos
+      summary: Newest channel videos first (100 quota units)
+      parameters:
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+        - { name: pageToken, in: query, schema: { type: string } }
+      responses: { "200": { description: YouTube search.list response }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos/{videoId}:
+    get:
+      operationId: getVideoDetails
+      summary: One video's details, statistics and duration (1 quota unit)
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: YouTube videos.list response }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+    put:
+      operationId: updateVideo
+      summary: Update a video's title, description, tags, privacy or category (write, OAuth, 50 units). Unspecified fields keep current values.
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                description: { type: string }
+                tags: { type: array, items: { type: string } }
+                privacyStatus: { type: string, enum: [private, public, unlisted] }
+                categoryId: { type: string }
+      responses: { "200": { description: Updated video }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos/{videoId}/comments:
+    get:
+      operationId: listComments
+      summary: Top-level comment threads on a video (read, OAuth, 1 unit)
+      parameters:
+        - { name: videoId, in: path, required: true, schema: { type: string } }
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+      responses: { "200": { description: YouTube commentThreads.list response }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos/{videoId}/captions:
+    get:
+      operationId: listCaptions
+      summary: Caption tracks on a video (read, OAuth, 50 units)
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: YouTube captions.list response }, "401": { $ref: "#/components/responses/Unauthorized" } }
+    post:
+      operationId: uploadCaption
+      summary: Upload a caption track (write, OAuth, 400 units)
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [language, captionText]
+              properties:
+                language: { type: string, example: en }
+                captionText: { type: string, description: Caption file contents (SRT or VTT text) }
+                name: { type: string }
+                isDraft: { type: boolean, default: false }
+      responses: { "200": { description: Created caption track }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos/{videoId}/chapters:
+    post:
+      operationId: setVideoChapters
+      summary: Set chapters by rewriting the description (write, OAuth, 50 units). At least 3 chapters, first at 0s, at least 10s apart.
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [chapters]
+              properties:
+                chapters:
+                  type: array
+                  items:
+                    type: object
+                    required: [timeSeconds, title]
+                    properties: { timeSeconds: { type: integer }, title: { type: string } }
+      responses: { "200": { description: Updated video }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/videos/{videoId}/thumbnail:
+    post:
+      operationId: uploadThumbnail
+      summary: Upload a custom thumbnail, JPEG or PNG, max 2 MB (write, OAuth, 50 units)
+      parameters: [{ name: videoId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [imageBase64, mimeType]
+              properties:
+                imageBase64: { type: string, description: Base64-encoded image bytes }
+                mimeType: { type: string, enum: [image/jpeg, image/png] }
+      responses: { "200": { description: Thumbnail set }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/captions/{captionId}:
+    delete:
+      operationId: deleteCaption
+      summary: Delete a caption track (write, OAuth, 50 units). Irreversible.
+      parameters: [{ name: captionId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Deleted }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/playlists:
+    get:
+      operationId: listPlaylists
+      summary: Channel public playlists (1 unit)
+      parameters:
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+        - { name: pageToken, in: query, schema: { type: string } }
+      responses: { "200": { description: YouTube playlists.list response }, "401": { $ref: "#/components/responses/Unauthorized" } }
+    post:
+      operationId: createPlaylist
+      summary: Create a playlist (write, OAuth, 50 units). Defaults to private.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string }
+                description: { type: string }
+                privacyStatus: { type: string, enum: [private, public, unlisted], default: private }
+      responses: { "200": { description: Created playlist }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/playlists/{playlistId}:
+    put:
+      operationId: updatePlaylist
+      summary: Update a playlist (write, OAuth, 50 units). Unspecified fields keep current values.
+      parameters: [{ name: playlistId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                description: { type: string }
+                privacyStatus: { type: string, enum: [private, public, unlisted] }
+      responses: { "200": { description: Updated playlist }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+    delete:
+      operationId: deletePlaylist
+      summary: Delete a playlist (write, OAuth, 50 units). Irreversible.
+      parameters: [{ name: playlistId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Deleted }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/playlists/{playlistId}/items:
+    post:
+      operationId: addToPlaylist
+      summary: Add a video to a playlist (write, OAuth, 50 units)
+      parameters: [{ name: playlistId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [videoId]
+              properties: { videoId: { type: string }, position: { type: integer } }
+      responses: { "200": { description: Playlist item created }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/playlist-items/{playlistItemId}:
+    delete:
+      operationId: removeFromPlaylist
+      summary: Remove an item from a playlist (write, OAuth, 50 units)
+      parameters: [{ name: playlistItemId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Removed }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/search:
+    get:
+      operationId: searchChannel
+      summary: Search within the channel's videos by keyword (100 units)
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string } }
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+      responses: { "200": { description: YouTube search.list response }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/comments/{parentCommentId}/replies:
+    post:
+      operationId: replyToComment
+      summary: Reply to a top-level comment (write, OAuth, 50 units)
+      parameters: [{ name: parentCommentId, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [text], properties: { text: { type: string } } }
+      responses: { "200": { description: Reply posted }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/uploads:
+    post:
+      operationId: initiateVideoUpload
+      summary: Start a resumable video upload and return the session URL (write, OAuth, 1600 units). Video bytes go directly to that URL, never through this API. Defaults to private.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string }
+                description: { type: string }
+                tags: { type: array, items: { type: string } }
+                privacyStatus: { type: string, enum: [private, public, unlisted], default: private }
+      responses: { "200": { description: Resumable session started }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/analytics/channel:
+    get:
+      operationId: getChannelAnalytics
+      summary: Channel analytics (read, OAuth with yt-analytics.readonly scope). Data lags ~48h.
+      parameters:
+        - { name: startDate, in: query, required: true, schema: { type: string, format: date } }
+        - { name: endDate, in: query, required: true, schema: { type: string, format: date } }
+        - { name: metrics, in: query, schema: { type: string } }
+        - { name: dimensions, in: query, schema: { type: string } }
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: YouTube Analytics response }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+  /api/v1/analytics/videos/{videoId}:
+    get:
+      operationId: getVideoAnalytics
+      summary: Per-video analytics (read, OAuth with yt-analytics.readonly scope)
+      parameters:
+        - { name: videoId, in: path, required: true, schema: { type: string } }
+        - { name: startDate, in: query, required: true, schema: { type: string, format: date } }
+        - { name: endDate, in: query, required: true, schema: { type: string, format: date } }
+        - { name: metrics, in: query, schema: { type: string } }
+        - { name: dimensions, in: query, schema: { type: string } }
+        - { name: maxResults, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: YouTube Analytics response }, "400": { $ref: "#/components/responses/BadRequest" }, "401": { $ref: "#/components/responses/Unauthorized" } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, description: Caller token issued to the connector owner. Writes additionally use the channel owner's OAuth server-side. }
+  responses:
+    Unauthorized: { description: Missing or invalid caller Bearer token, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    BadRequest: { description: Validation or upstream tool error, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  schemas:
+    Error:
+      type: object
+      properties: { error: { type: string } }
