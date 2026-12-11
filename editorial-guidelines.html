@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<title>Editorial Guidelines — AI Tech Update</title>
+<meta name="description" content="How AI Tech Update works: story labels (Confirmed, Reported, Rumour), Canadian pricing first, figures checked against sources, open corrections, AI-generated content reviewed before publication, and no sponsors or paid placements." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#070e1d; --navy2:#0b162c; --lime:#b6ff2e; --lime2:#8fe000; --white:#f4f7ff; --muted:#a8b3cc; --muted2:#7e8aa8;
+    --line:rgba(255,255,255,.10); --card:#0c1930; --panel:#0d1a33;
+    --bg:var(--navy); --text:var(--white);
+    --shadow:0 10px 30px rgba(0,0,0,.28);
+    --header-h:64px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#eef1f8; --text:#0a1428; --muted:#44516e; --muted2:#54637f; --panel:#ffffff; --card:#ffffff; --line:rgba(10,20,40,.13); --shadow:0 10px 26px rgba(10,20,40,.10); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--lime);color:#071018}
+  :focus-visible{outline:2px solid var(--lime2);outline-offset:2px}
+  @media(prefers-color-scheme:dark){:focus-visible{outline-color:var(--lime)}}
+
+  .skip-link{position:absolute;left:14px;top:-60px;z-index:100;background:var(--lime);color:#071018;font-weight:800;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .15s ease}
+  .skip-link:focus{top:0}
+
+  /* ---------- Header ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;min-height:var(--header-h);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+  .logo{width:34px;height:34px;border-radius:9px;flex:none;display:block}
+  .logo-sm{width:26px;height:26px;border-radius:7px;vertical-align:-7px;margin-right:8px}
+  .brand-name{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.06em;font-size:15px;line-height:1;white-space:nowrap}
+  .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d0;margin-top:3px}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .nav a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;color:#dbe6ff;min-height:44px;display:inline-flex;align-items:center}
+  .nav a:hover{color:var(--lime)}
+  .nav a[aria-current="page"]{color:var(--lime)}
+  @media(max-width:760px){
+    .nav{flex-basis:100%;justify-content:flex-start}
+    .nav a{font-size:15px;padding:10px 12px}
+  }
+
+  /* ---------- Page hero ---------- */
+  .hero{position:relative;color:#fff;padding:44px 0 38px;border-bottom:4px solid var(--lime);background:
+    radial-gradient(700px 380px at 88% -10%, rgba(182,255,46,.16), transparent 60%),
+    linear-gradient(180deg,#0a1730,#070e1d)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(182,255,46,.10);border:1px solid rgba(182,255,46,.45);color:var(--lime);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+  h1{font-family:Archivo,sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.02em;font-size:clamp(30px,4.4vw,46px);margin:16px 0 14px;max-width:26ch}
+  h1 em{font-style:normal;color:var(--lime)}
+  .hero p.lead{font-size:clamp(16.5px,2vw,19px);color:#c9d6f2;max-width:640px;margin:0;line-height:1.55}
+
+  /* ---------- Content ---------- */
+  section{padding:52px 0}
+  h2{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(25px,3.2vw,34px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+  h2 span{box-shadow:inset 0 -10px 0 rgba(182,255,46,.35)}
+  .sec-sub{color:var(--muted);max-width:680px;margin:0 0 24px;font-size:15.5px}
+  .rules{display:grid;gap:16px;max-width:820px}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);display:flex;gap:18px}
+  .rule-num{width:34px;height:34px;flex:none;border-radius:50%;background:var(--lime);color:#071018;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:16px}
+  .rule h3{font-family:Archivo,sans-serif;font-size:20px;line-height:1.2;margin:2px 0 8px}
+  .rule p{margin:0;color:var(--muted);font-size:15.5px}
+  .rule p + p{margin-top:8px}
+  .rule strong{color:var(--text)}
+  .label-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip-l{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--lime);color:#071018}
+  .chip-l.reported{background:#fff;color:#0a1428}
+  .chip-l.rumour{background:#ffd166;color:#231a00}
+  .note-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);max-width:820px;margin-top:22px}
+  .note-panel h3{font-family:Archivo,sans-serif;font-size:20px;margin:0 0 8px}
+  .note-panel p{margin:0;color:var(--muted);font-size:15.5px}
+  .note-panel a{font-weight:700;color:var(--lime2)}
+  @media(prefers-color-scheme:dark){.note-panel a{color:var(--lime)}}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:2px solid rgba(182,255,46,.35);background:var(--navy2);color:#a8b3cc;padding:34px 0 44px;font-size:14px}
+  @media(prefers-color-scheme:light){footer{background:#0b162c;color:#a8b3cc} footer strong{color:#fff}}
+  .foot{display:grid;grid-template-columns:1fr;gap:16px}
+  .foot a{color:#dbe6ff;text-decoration:none;font-weight:600;display:inline-block;padding:4px 2px;min-height:32px}
+  .foot a:hover{color:var(--lime);text-decoration:underline}
+  @media(min-width:821px){.foot{grid-template-columns:1.2fr 2fr 1fr;align-items:start}}
+  .foot-trust{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);font-weight:700;font-size:14px;color:#dbe6ff}
+  .foot-trust svg{flex:none}
+
+  @media(max-width:700px){
+    section{padding:40px 0}
+    .wrap{padding:0 16px}
+    .rule,.note-panel{padding:22px 18px}
+    .rule{gap:13px}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the editorial guidelines</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="AI Tech Update home">
+      <img class="logo" src="assets/logo.svg" alt="AI Tech Update channel logo: a lime-green rounded square with a dark navy microchip outline and a play button in the centre" width="34" height="34">
+      <span><span class="brand-name">AI TECH UPDATE</span><span class="brand-sub" style="display:block">No hype · No fluff</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#watch">Latest video</a><a href="index.html#latest">All videos</a><a href="index.html#articles">Articles</a><a href="index.html#about">About</a><a href="/contact">Contact</a><a href="/editorial-guidelines" aria-current="page">Editorial Guidelines</a><a href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">YouTube — @AITechUpdateHQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span> Editorial Guidelines</span>
+    <h1>How <em>AI Tech Update</em> works</h1>
+    <p class="lead">AI Tech Update is a tech news publication covering Apple, AI and the smart home. These are the rules every story follows — on the website, on YouTube and in the app. No hype, no fluff is the tagline; this page is what it means in practice.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section>
+    <div class="wrap">
+      <h2>The <span>house rules</span></h2>
+      <p class="sec-sub">Six commitments that decide how a story gets labelled, priced, checked and — when we get something wrong — corrected.</p>
+
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-num">1</span>
+          <div>
+            <h3>Every story carries a label — and labels are earned</h3>
+            <p>Stories are labelled by how they're sourced:</p>
+            <div class="label-chips">
+              <span class="chip-l">Confirmed</span>
+              <span class="chip-l reported">Reported</span>
+              <span class="chip-l rumour">Rumour</span>
+            </div>
+            <p><strong>Confirmed</strong> means an official announcement or a verifiable primary source. <strong>Reported</strong> means a credible outlet has reported it but it isn't official yet. <strong>Rumour</strong> means unconfirmed claims from leaks, supply-chain chatter or social posts. A label is <strong>never upgraded without new evidence</strong> — a rumour doesn't become “reported” just because it gets repeated, and nothing is called confirmed until a primary source backs it.</p>
+          </div>
+        </div>
+
+        <div class="rule">
+          <span class="rule-num">2</span>
+          <div>
+            <h3>Canadian prices first</h3>
+            <p>Prices are shown in <strong>Canadian dollars (CAD) first</strong>. Where a Canadian price hasn't been announced, we say so plainly rather than quietly swapping in a US price — and when a US price is mentioned for context, it's labelled as one.</p>
+          </div>
+        </div>
+
+        <div class="rule">
+          <span class="rule-num">3</span>
+          <div>
+            <h3>Every figure is checked against its source</h3>
+            <p>Before publication, every figure in a story — prices, dates, specs, scores — is checked against the source it came from, and the arithmetic is redone. If a number can't be traced back to a source, it doesn't go in the story.</p>
+          </div>
+        </div>
+
+        <div class="rule">
+          <span class="rule-num">4</span>
+          <div>
+            <h3>Mistakes are corrected openly</h3>
+            <p>When we get something wrong, we correct it openly: the story is updated and the correction is stated, not silently swapped in. If you spot an error, <a href="/contact">contact us</a> and it will be checked against the source.</p>
+          </div>
+        </div>
+
+        <div class="rule">
+          <span class="rule-num">5</span>
+          <div>
+            <h3>AI-generated, reviewed before publication</h3>
+            <p>All content published by AI Tech Update is <strong>generated using AI and reviewed before publication</strong>. Nothing goes out unchecked: the review covers the labels, the figures and the sourcing described above.</p>
+          </div>
+        </div>
+
+        <div class="rule">
+          <span class="rule-num">6</span>
+          <div>
+            <h3>Independent — no sponsors, no paid placements</h3>
+            <p>AI Tech Update is independent and audience-supported. There are <strong>no sponsors, no paid placements, and no ads dressed up as news</strong>. Coverage is never bought, and a product's verdict is never for sale.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-panel">
+        <h3>Questions about these guidelines?</h3>
+        <p>The publication is run by Andrew MacKenzie (AiTechUpdate), Hamilton, Canada. Full details are on the <a href="/contact">Contact page</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><img class="logo-sm" src="assets/logo.svg" alt="AI Tech Update channel logo: a lime-green rounded square with a dark navy microchip outline and a play button in the centre" width="26" height="26"><strong style="color:#fff">AI TECH UPDATE</strong> · No hype, no fluff · All prices CAD</span>
+    <span><a href="index.html#watch">Latest video</a> · <a href="index.html#latest">Videos</a> · <a href="index.html#articles">Articles</a> · <a href="index.html#about">About</a> · <a href="index.html#support">Support</a> · <a href="/contact">Contact</a> · <a href="/editorial-guidelines">Editorial Guidelines</a></span>
+    <span><a href="https://www.youtube.com/@AITechUpdateHQ" target="_blank" rel="noopener">YouTube @AITechUpdateHQ ↗</a></span>
+  </div>
+  <div class="wrap foot-trust">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3E635" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.6v5.2c0 4.6-3 7.6-7 9.2-4-1.6-7-4.6-7-9.2V5.6L12 3z"/><path d="M9 11.6l2.2 2.2 4.2-4.2"/></svg>
+    <span>Trusted — independent &amp; audience-supported</span>
+  </div>
+</footer>
+
+</body>
+</html>
