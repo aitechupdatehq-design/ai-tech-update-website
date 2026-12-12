@@ -3169,6 +3169,20 @@
     </div>
   </section>
 
+  <!-- LAUNCH LIST -->
+  <section id="launch-list">
+    <div class="sec-head"><div><h2>The launch <span>list</span></h2><p class="sec-sub">No hype. OS launches March 16, 2027. Join the launch list and you'll hear about it — and the channel's launch announcements — by email from AiTechUpdate (Andrew). No hype, no spam, and you can unsubscribe any time.</p></div></div>
+    <form class="comment-form m-form" id="launch-form" novalidate>
+      <div class="cf-field"><label for="ll-email">Email</label><input type="email" id="ll-email" autocomplete="email" placeholder="you@example.com"></div>
+      <p class="form-msg err" id="launch-msg" role="alert" hidden></p>
+      <div><button class="btn btn-lime" type="submit" id="launch-btn">Join the launch list</button></div>
+      <p class="cf-note" style="margin:0">Your email address is used only for launch announcements from AiTechUpdate. No spam — unsubscribe any time.</p>
+    </form>
+    <div id="launch-done" hidden style="max-width:760px">
+      <p class="form-msg ok" id="launch-done-msg" role="status" style="font-size:15.5px;padding:16px 18px">You're on the list. Thanks for joining — we'll email you when No hype. OS launches on March 16, 2027. No hype, no fluff. — Andrew, AiTechUpdate</p>
+    </div>
+  </section>
+
   <!-- SUPPORT -->
   <section id="support">
     <div class="sec-head"><div><h2>Donate / <span>Support</span></h2><p class="sec-sub">Want to help the channel grow? Here's every way to do it today.</p></div></div>
@@ -4561,6 +4575,63 @@
         status.textContent='We couldn’t reach the service just now — please try again in a minute.';
         btn.disabled=false;
       });
+  });
+})();
+</script>
+<script>
+(function(){
+  /* ===== Launch list signup =====
+     One email address, posted to the launch_signups table in the
+     project's Supabase database (same publishable key the Members
+     code above uses). 201 = joined; 409 = the address is already
+     on the list, which is shown as the same thank-you state. */
+  var form=document.getElementById('launch-form');
+  if(!form) return;
+  var input=document.getElementById('ll-email');
+  var msg=document.getElementById('launch-msg');
+  var btn=document.getElementById('launch-btn');
+  var done=document.getElementById('launch-done');
+  var doneMsg=document.getElementById('launch-done-msg');
+  function fail(text){
+    msg.textContent=text;
+    msg.hidden=false;
+    btn.disabled=false;
+    btn.textContent='Join the launch list';
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=(input.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      fail('Please enter a valid email address.');
+      input.focus();
+      return;
+    }
+    msg.hidden=true;
+    btn.disabled=true;
+    btn.textContent='Joining…';
+    fetch('https://basxgjldmehvfoduhhfy.supabase.co/rest/v1/launch_signups',{
+      method:'POST',
+      headers:{
+        'apikey':'sb_publishable_Pp__XNM_5IRsggE_YT5bMA_RhgXcTsH',
+        'Authorization':'Bearer sb_publishable_Pp__XNM_5IRsggE_YT5bMA_RhgXcTsH',
+        'Content-Type':'application/json',
+        'Prefer':'return=minimal'
+      },
+      body:JSON.stringify({email:email,source:'website'})
+    }).then(function(r){
+      if(r.status===201){
+        form.hidden=true;
+        done.hidden=false;
+      }else if(r.status===409){
+        doneMsg.textContent="You're already on the list — no need to sign up twice. We'll email you when No hype. OS launches on March 16, 2027. No hype, no fluff. — Andrew, AiTechUpdate";
+        form.hidden=true;
+        done.hidden=false;
+      }else{
+        fail("That didn't go through — please try again in a minute.");
+      }
+    }).catch(function(){
+      fail("We couldn't reach the signup service just now — please check your connection and try again.");
+    });
   });
 })();
 </script>
