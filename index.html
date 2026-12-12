@@ -874,8 +874,8 @@
 
 <div class="fund-banner" role="region" aria-label="Build Mac Fund">
   <div class="wrap fund-banner-in">
-    <p class="fund-banner-text"><strong>Build Mac Fund</strong> — help us buy a Mac mini so app builds happen locally: faster updates, better quality. <span class="fund-banner-raised" id="macfund-banner-label">$0 raised of $1,530 CAD</span></p>
-    <div class="fund-banner-bar" id="macfund-banner-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD"><div class="fund-banner-fill" id="macfund-banner-fill"></div></div>
+    <p class="fund-banner-text"><strong>Build Mac Fund</strong> — help us buy a Mac mini so app builds happen locally: faster updates, better quality. <span class="fund-banner-raised" id="macfund-banner-label">$0 raised of $1,530 CAD — $1,530 CAD to go</span></p>
+    <div class="fund-banner-bar" id="macfund-banner-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD — $1,530 CAD to go"><div class="fund-banner-fill" id="macfund-banner-fill"></div></div>
     <a class="fund-banner-btn" href="#support">Support the fund</a>
   </div>
 </div>
@@ -3225,10 +3225,10 @@
       <p>Every AI Tech Update app build currently runs on rented cloud Macs — one build this week waited 42 minutes in a queue before it even started. A Mac mini on the desk ends that: builds in minutes instead of hours of waiting, faster app updates, and more room for the bigger No hype. OS work.</p>
       <p class="fund-target">Target: $1,530 CAD — a Mac mini (M4, 24GB memory, 512GB) plus tax.</p>
       <div class="fund-progress">
-        <div class="fund-progress-label"><span id="macfund-raised-label">$0 raised of $1,530 CAD</span><span class="fund-pct" id="macfund-pct">0%</span></div>
-        <div class="fund-bar" id="macfund-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD"><div class="fund-bar-fill" id="macfund-bar-fill"></div></div>
+        <div class="fund-progress-label"><span id="macfund-raised-label">$0 raised of $1,530 CAD — $1,530 CAD to go</span><span class="fund-pct" id="macfund-pct">0%</span></div>
+        <div class="fund-bar" id="macfund-bar" role="progressbar" aria-label="Build Mac Fund progress" aria-valuemin="0" aria-valuemax="1530" aria-valuenow="0" aria-valuetext="$0 raised of $1,530 CAD — $1,530 CAD to go"><div class="fund-bar-fill" id="macfund-bar-fill"></div></div>
       </div>
-      <p class="fund-note">Progress is counted only from the fund's own donation links below — the bar and the supporters wall update automatically as donations land — and the purchase receipt gets posted here when the Mac is bought.</p>
+      <p class="fund-note">Progress counts every contribution shown here — donations through the links below, plus Andrew's own founder contribution — the bar and the supporters wall update automatically as donations land — and the purchase receipt gets posted here when the Mac is bought.</p>
       <div class="amt-grid">
         <a class="amt-btn" href="https://donate.stripe.com/cNi14odV03DMamwetqdMI0U" target="_blank" rel="noopener">$10</a>
         <a class="amt-btn" href="https://donate.stripe.com/aFa9AU2cia2a66gbhedMI0V" target="_blank" rel="noopener">$25</a>
@@ -4475,7 +4475,7 @@
     var bar=document.getElementById('macfund-bar');
     var fill=document.getElementById('macfund-bar-fill');
     var p=Math.min(100,Math.round(total/TARGET_CENTS*1000)/10);
-    var text=money(total)+' raised of $1,530 CAD';
+    var text=money(total)+' raised of $1,530 CAD — '+money(Math.max(0,TARGET_CENTS-total))+' CAD to go';
     if(label) label.textContent=text;
     if(pct) pct.textContent=(p%1===0?String(Math.round(p)):String(p))+'%';
     if(fill) fill.style.width=p+'%';
