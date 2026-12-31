@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<title>Support Inbox — AI Tech Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#070e1d; --navy2:#0b162c; --lime:#b6ff2e; --lime2:#8fe000;
+    --white:#f4f7ff; --muted:#a8b3cc; --muted2:#7e8aa8;
+    --line:rgba(255,255,255,.11); --card:#0c1930; --panel:#0d1a33;
+    --bg:var(--navy); --text:var(--white);
+    --danger:#ff5a67; --gold:#ffd166; --ok:#38d39f;
+    --shadow:0 12px 32px rgba(0,0,0,.32);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#eef1f8; --text:#0a1428; --muted:#44516e; --muted2:#54637f;
+      --panel:#ffffff; --card:#ffffff; --line:rgba(10,20,40,.13);
+      --shadow:0 10px 26px rgba(10,20,40,.10);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--lime2);outline-offset:2px}
+  @media(prefers-color-scheme:dark){:focus-visible{outline-color:var(--lime)}}
+
+  .visually-hidden:where(:not(:focus-within,:active)){
+    position:absolute !important;clip-path:inset(50%) !important;overflow:hidden !important;
+    width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;
+    border:0 !important;white-space:nowrap !important;
+  }
+
+  /* Header */
+  .topbar{
+    background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.10);
+    padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo{width:32px;height:32px;border-radius:8px;display:block}
+  .brand-name{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.05em;font-size:15px;line-height:1}
+  .brand-sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-top:3px;font-weight:700}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .admin-pill{font-size:12.5px;color:#c9d6f2;background:rgba(255,255,255,.08);padding:6px 11px;border-radius:999px}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
+    font:600 13.5px/1 Inter,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;
+  }
+  .btn:hover{border-color:var(--lime2)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-primary{background:var(--lime);color:#071018;border-color:transparent;font-weight:800}
+  .btn-primary:hover{background:#c8ff5c;border-color:transparent}
+  .btn-top{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.16)}
+  .btn-top:hover{border-color:var(--lime)}
+
+  /* Auth card */
+  .auth-wrap{flex:1;display:grid;place-items:center;padding:24px}
+  .auth-card{
+    width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:28px;box-shadow:var(--shadow);
+  }
+  .auth-card h1{font-family:Archivo,sans-serif;font-weight:900;font-size:24px;margin:0 0 6px}
+  .auth-card p.lead{margin:0 0 20px;color:var(--muted);font-size:14px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px}
+  .hint{display:block;font-size:12px;color:var(--muted2);margin-bottom:5px}
+  .input-row{position:relative;display:flex;align-items:center}
+  .field input,.search-input,.status-select,.reply-box{
+    width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);
+    border-radius:10px;padding:11px 13px;font:500 14.5px/1.3 Inter,sans-serif;
+  }
+  .field input:user-invalid{border-color:var(--danger)}
+  .field input:user-valid{border-color:var(--ok)}
+  .error-msg{display:none;color:var(--danger);font-size:12.5px;margin-top:5px}
+  .field input:user-invalid ~ .error-msg{display:block}
+  .toggle-pw{
+    position:absolute;right:8px;background:transparent;border:0;color:var(--muted);
+    font:600 12px Inter,sans-serif;padding:6px 8px;cursor:pointer;border-radius:6px;
+  }
+  .toggle-pw:hover{color:var(--text)}
+  .auth-error{
+    margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;
+    background:rgba(255,90,103,.14);border:1px solid rgba(255,90,103,.45);color:var(--danger);
+    display:none;
+  }
+  .auth-note{
+    margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;
+    background:rgba(56,211,159,.14);border:1px solid rgba(56,211,159,.45);color:var(--ok);
+    display:none;
+  }
+  .auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted2);font-size:12px}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Console layout */
+  .console{
+    flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr;
+    max-width:1440px;width:100%;margin:0 auto;
+  }
+  @media(max-width:860px){
+    .console{grid-template-columns:1fr;grid-template-rows:minmax(220px,38vh) 1fr}
+  }
+  .sidebar{
+    border-right:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .sidebar-head{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .filter-row{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--lime);color:#071018;border-color:transparent;font-weight:800}
+  .thread-list{flex:1;overflow-y:auto;padding:8px}
+  .thread-item{
+    width:100%;text-align:left;background:transparent;border:1px solid transparent;
+    border-radius:12px;padding:12px;color:var(--text);cursor:pointer;display:block;margin-bottom:6px;
+  }
+  .thread-item:hover{background:rgba(255,255,255,.04);border-color:var(--line)}
+  .thread-item[aria-current="true"]{background:rgba(182,255,46,.10);border-color:rgba(182,255,46,.45)}
+  .thread-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .thread-title{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badges{display:flex;align-items:center;gap:5px;flex:none}
+  .badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+  .badge-plus{background:rgba(255,209,102,.20);color:var(--gold);border:1px solid rgba(255,209,102,.45)}
+  .badge-unread{background:var(--danger);color:#fff}
+  .badge-status{background:rgba(255,255,255,.09);color:var(--muted)}
+  .thread-preview{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .thread-meta{font-size:11.5px;color:var(--muted2);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+
+  /* Thread detail */
+  .main{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+  .detail-head{
+    padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .detail-title{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .meta-tags{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .meta-tag{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+  .detail-controls{display:flex;align-items:center;gap:8px}
+  .status-select{width:auto;padding:7px 10px;font-size:13px}
+
+  .messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .empty-pane{flex:1;display:grid;place-items:center;color:var(--muted);padding:32px;text-align:center}
+  .msg-row{display:flex;flex-direction:column;max-width:76%}
+  .msg-row.from-user{align-self:flex-start;align-items:flex-start}
+  .msg-row.from-admin{align-self:flex-end;align-items:flex-end}
+  .msg-sender{font-size:11.5px;font-weight:700;color:var(--muted2);margin-bottom:4px}
+  .msg-bubble{
+    padding:11px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word;
+    font-size:14.5px;line-height:1.45;
+  }
+  .from-user .msg-bubble{background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .from-admin .msg-bubble{background:var(--lime);color:#071018;font-weight:500}
+  .msg-time{font-size:11px;color:var(--muted2);margin-top:4px}
+
+  .composer{
+    padding:14px 20px;border-top:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .composer-row{display:flex;gap:10px;align-items:flex-end}
+  .reply-box{min-height:48px;max-height:160px;resize:vertical}
+  .composer-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted2)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img class="logo" src="assets/logo.svg" alt="" />
+      <div>
+        <div class="brand-name">AI TECH UPDATE</div>
+        <div class="brand-sub">Support Console</div>
+      </div>
+    </a>
+    <div id="top-actions" class="top-actions hidden">
+      <span id="admin-email-pill" class="admin-pill"></span>
+      <button type="button" id="refresh-btn" class="btn btn-top">Refresh</button>
+      <button type="button" id="signout-btn" class="btn btn-top">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Sign-in Gate -->
+  <main id="auth-view" class="auth-wrap">
+    <section class="auth-card" aria-labelledby="signin-heading">
+      <h1 id="signin-heading">Support Admin Sign In</h1>
+      <p class="lead">Sign in with your AI Tech Update admin account to read and reply to in-app support threads.</p>
+      <form id="signin-form" novalidate>
+        <div class="field">
+          <label for="email">Admin Email</label>
+          <span id="email-hint" class="hint">Example: aitechupdatehq@gmail.com</span>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            aria-describedby="email-hint"
+            data-error="email-error"
+            value="aitechupdatehq@gmail.com"
+          />
+          <div id="email-error" class="error-msg">Enter a valid email address.</div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-row">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              data-error="password-error"
+              style="padding-right:64px"
+            />
+            <button type="button" id="toggle-pw" class="toggle-pw" aria-label="Show password">Show</button>
+          </div>
+          <div id="password-error" class="error-msg">Enter your password to sign in.</div>
+        </div>
+        <button type="submit" id="signin-btn" class="btn btn-primary" style="width:100%">Sign In</button>
+      </form>
+
+      <div class="auth-divider">or passwordless sign-in</div>
+      <button type="button" id="magic-link-btn" class="btn" style="width:100%">Email Me a Sign-In Link</button>
+
+      <div id="auth-error" class="auth-error" role="alert"></div>
+      <div id="auth-note" class="auth-note" role="status"></div>
+    </section>
+  </main>
+
+  <!-- Authenticated Inbox -->
+  <main id="console-view" class="console hidden">
+    <aside class="sidebar" aria-label="Support Threads">
+      <div class="sidebar-head">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search email, device, version, text…"
+          enterkeyhint="search"
+          aria-label="Search support threads"
+        />
+        <div class="filter-row" role="group" aria-label="Filter by status">
+          <button type="button" class="chip" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-status="open" aria-pressed="false">Open</button>
+          <button type="button" class="chip" data-status="pending" aria-pressed="false">Pending</button>
+          <button type="button" class="chip" data-status="resolved" aria-pressed="false">Resolved</button>
+        </div>
+      </div>
+      <div id="thread-list" class="thread-list"></div>
+    </aside>
+
+    <section class="main" aria-label="Conversation">
+      <div id="empty-detail" class="empty-pane">
+        <div>
+          <h2 style="margin:0 0 6px;font-family:Archivo,sans-serif">Select a support thread</h2>
+          <p style="margin:0;font-size:14px">Unread and Plus priority conversations are pinned to the top.</p>
+        </div>
+      </div>
+
+      <div id="detail-pane" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+        <div class="detail-head">
+          <div>
+            <h2 id="detail-title" class="detail-title"></h2>
+            <div id="detail-meta" class="meta-tags"></div>
+          </div>
+          <div class="detail-controls">
+            <label for="status-select" class="visually-hidden">Thread status</label>
+            <select id="status-select" class="status-select">
+              <option value="open">Open</option>
+              <option value="pending">Pending</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="messages-list" class="messages" aria-live="polite"></div>
+
+        <form id="reply-form" class="composer">
+          <div class="composer-row">
+            <label for="reply-input" class="visually-hidden">Reply to user</label>
+            <textarea
+              id="reply-input"
+              class="reply-box"
+              rows="2"
+              maxlength="4000"
+              placeholder="Write a reply as Andrew — Support…"
+              required
+            ></textarea>
+            <button type="submit" id="send-btn" class="btn btn-primary">Send Reply</button>
+          </div>
+          <div class="composer-foot">
+            <span id="reply-status">Tip: Press Ctrl/⌘ + Enter to send. Replies appear in-app within 15 seconds.</span>
+            <span id="char-count">0 / 4000</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUPABASE_URL = "https://basxgjldmehvfoduhhfy.supabase.co";
+  const PUBLISHABLE_KEY = "sb_publishable_Pp__XNM_5IRsggE_YT5bMA_RhgXcTsH";
+  const ADMIN_ENDPOINT = `${SUPABASE_URL}/functions/v1/support-admin`;
+  const STORAGE_KEY = "aitechupdate_support_admin_session_v1";
+
+  const state = {
+    session: null,
+    threads: [],
+    selectedThreadId: null,
+    messages: [],
+    statusFilter: "all",
+    searchQuery: "",
+    pollTimer: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Sync ARIA invalid states cleanly after interaction
+  function syncFieldAria(el) {
+    if (!el || !el.matches || !el.matches("input, textarea, select")) return;
+    const invalid = el.matches(":user-invalid");
+    el.setAttribute("aria-invalid", invalid ? "true" : "false");
+    const errId = el.dataset.error;
+    if (!errId) return;
+    const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== errId);
+    if (invalid) ids.push(errId);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  }
+  document.addEventListener("blur", (e) => syncFieldAria(e.target), true);
+  document.addEventListener("input", (e) => syncFieldAria(e.target));
+
+  // Show/hide password
+  $("toggle-pw").addEventListener("click", () => {
+    const pw = $("password");
+    const showing = pw.type === "text";
+    pw.type = showing ? "password" : "text";
+    $("toggle-pw").textContent = showing ? "Show" : "Hide";
+    $("toggle-pw").setAttribute("aria-label", showing ? "Show password" : "Hide password");
+  });
+
+  // Session persistence & refresh
+  function loadStoredSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveSession(s) {
+    state.session = s;
+    try {
+      if (s) localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+  }
+
+  function parseHashSession() {
+    if (!location.hash || location.hash.length < 2) return null;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const accessToken = params.get("access_token");
+    const refreshToken = params.get("refresh_token");
+    const expiresIn = Number(params.get("expires_in") || 3600);
+    if (!accessToken) return null;
+    history.replaceState(null, "", location.pathname + location.search);
+    return {
+      access_token: accessToken,
+      refresh_token: refreshToken || "",
+      expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+    };
+  }
+
+  async function ensureFreshToken() {
+    if (!state.session) return null;
+    const now = Math.floor(Date.now() / 1000);
+    if (state.session.expires_at && state.session.expires_at - now > 60) {
+      return state.session.access_token;
+    }
+    if (!state.session.refresh_token) return state.session.access_token;
+
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
+      body: JSON.stringify({ refresh_token: state.session.refresh_token }),
+    });
+    if (!res.ok) {
+      signOut("Session expired. Please sign in again.");
+      return null;
+    }
+    const data = await res.json();
+    saveSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
+    });
+    return state.session.access_token;
+  }
+
+  async function adminFetch(pathAndQuery, options = {}) {
+    const token = await ensureFreshToken();
+    if (!token) throw new Error("Not signed in");
+    const res = await fetch(`${ADMIN_ENDPOINT}${pathAndQuery}`, {
+      ...options,
+      headers: {
+        apikey: PUBLISHABLE_KEY,
+        Authorization: `Bearer ${token}`,
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...(options.headers || {}),
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 || res.status === 403) {
+      signOut(data.error || "Admin authorization required.");
+      throw new Error(data.error || "Unauthorized");
+    }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+
+  function showAuthError(msg) {
+    const el = $("auth-error");
+    el.textContent = msg || "";
+    el.style.display = msg ? "block" : "none";
+    $("auth-note").style.display = "none";
+  }
+
+  function showAuthNote(msg) {
+    const el = $("auth-note");
+    el.textContent = msg || "";
+    el.style.display = msg ? "block" : "none";
+    $("auth-error").style.display = "none";
+  }
+
+  function signOut(reason) {
+    stopPolling();
+    saveSession(null);
+    state.threads = [];
+    state.selectedThreadId = null;
+    state.messages = [];
+    $("console-view").classList.add("hidden");
+    $("top-actions").classList.add("hidden");
+    $("auth-view").classList.remove("hidden");
+    if (reason) showAuthError(reason);
+  }
+
+  // Email + Password sign-in
+  $("signin-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showAuthError("");
+    const emailEl = $("email");
+    const pwEl = $("password");
+    if (!emailEl.checkValidity() || !pwEl.checkValidity()) {
+      syncFieldAria(emailEl);
+      syncFieldAria(pwEl);
+      (emailEl.validity.valid ? pwEl : emailEl).focus();
+      return;
+    }
+
+    const btn = $("signin-btn");
+    btn.disabled = true;
+    btn.textContent = "Signing in…";
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
+        body: JSON.stringify({ email: emailEl.value.trim(), password: pwEl.value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        throw new Error(data.error_description || data.msg || "Invalid email or password.");
+      }
+      saveSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || "",
+        expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
+      });
+      pwEl.value = "";
+      await enterConsole();
+    } catch (err) {
+      showAuthError(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sign In";
+    }
+  });
+
+  // Magic Link fallback
+  $("magic-link-btn").addEventListener("click", async () => {
+    const emailEl = $("email");
+    if (!emailEl.checkValidity()) {
+      syncFieldAria(emailEl);
+      emailEl.focus();
+      return;
+    }
+    const btn = $("magic-link-btn");
+    btn.disabled = true;
+    btn.textContent = "Sending link…";
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
+        body: JSON.stringify({
+          email: emailEl.value.trim(),
+          create_user: false,
+          options: { emailRedirectTo: `${location.origin}${location.pathname}` },
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.msg || data.error_description || "Could not send sign-in link.");
+      showAuthNote("Check your inbox for the one-click sign-in link.");
+    } catch (err) {
+      showAuthError(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Email Me a Sign-In Link";
+    }
+  });
+
+  $("signout-btn").addEventListener("click", () => signOut(""));
+  $("refresh-btn").addEventListener("click", () => refreshAll());
+
+  // Filters & search
+  document.querySelectorAll(".chip[data-status]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip[data-status]").forEach((c) => c.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", "true");
+      state.statusFilter = chip.dataset.status;
+      loadThreads();
+    });
+  });
+
+  let searchTimer = null;
+  $("search-input").addEventListener("input", (e) => {
+    state.searchQuery = e.target.value.trim();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadThreads(), 220);
+  });
+
+  // Status update
+  $("status-select").addEventListener("change", async (e) => {
+    if (!state.selectedThreadId) return;
+    try {
+      await adminFetch("", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "update_thread",
+          thread_id: state.selectedThreadId,
+          status: e.target.value,
+        }),
+      });
+      await loadThreads();
+    } catch (err) {
+      $("reply-status").textContent = `Status update failed: ${err.message}`;
+    }
+  });
+
+  // Reply composer
+  const replyInput = $("reply-input");
+  replyInput.addEventListener("input", () => {
+    $("char-count").textContent = `${replyInput.value.length} / 4000`;
+  });
+  replyInput.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      $("reply-form").requestSubmit();
+    }
+  });
+
+  $("reply-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = replyInput.value.trim();
+    if (!text || !state.selectedThreadId) return;
+    const sendBtn = $("send-btn");
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending…";
+    $("reply-status").textContent = "Sending reply…";
+    try {
+      const clientId = (crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined;
+      await adminFetch("", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "reply",
+          thread_id: state.selectedThreadId,
+          body: text,
+          client_id: clientId,
+        }),
+      });
+      replyInput.value = "";
+      $("char-count").textContent = "0 / 4000";
+      $("reply-status").textContent = "Reply sent — user will see it in-app within 15 seconds.";
+      await Promise.all([loadMessages(state.selectedThreadId, false), loadThreads()]);
+    } catch (err) {
+      $("reply-status").textContent = `Failed to send: ${err.message}`;
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send Reply";
+      replyInput.focus();
+    }
+  });
+
+  // Rendering helpers (strict DOM textContent — zero untrusted innerHTML)
+  function formatTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function renderThreads() {
+    const list = $("thread-list");
+    list.replaceChildren();
+    if (state.threads.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-pane";
+      empty.style.padding = "28px 12px";
+      empty.textContent = "No support threads match this filter yet.";
+      list.append(empty);
+      return;
+    }
+
+    for (const t of state.threads) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thread-item";
+      btn.setAttribute("aria-current", t.id === state.selectedThreadId ? "true" : "false");
+      btn.addEventListener("click", () => selectThread(t.id));
+
+      const top = document.createElement("div");
+      top.className = "thread-top";
+
+      const title = document.createElement("span");
+      title.className = "thread-title";
+      title.textContent = t.contact_email || `User ${String(t.user_id || "").slice(0, 8)}`;
+
+      const badges = document.createElement("span");
+      badges.className = "badges";
+
+      if (t.is_plus) {
+        const b = document.createElement("span");
+        b.className = "badge badge-plus";
+        b.textContent = "Plus";
+        badges.append(b);
+      }
+      if (Number(t.unread_for_admin || 0) > 0) {
+        const b = document.createElement("span");
+        b.className = "badge badge-unread";
+        b.textContent = String(t.unread_for_admin);
+        badges.append(b);
+      }
+      const st = document.createElement("span");
+      st.className = "badge badge-status";
+      st.textContent = t.status || "open";
+      badges.append(st);
+
+      top.append(title, badges);
+
+      const preview = document.createElement("div");
+      preview.className = "thread-preview";
+      preview.textContent = t.last_message_preview || "Opened support chat (no messages yet)";
+
+      const meta = document.createElement("div");
+      meta.className = "thread-meta";
+      const leftMeta = document.createElement("span");
+      leftMeta.textContent = [t.platform, t.app_version].filter(Boolean).join(" • ") || t.app;
+      const rightMeta = document.createElement("span");
+      rightMeta.textContent = formatTime(t.last_message_at || t.created_at);
+      meta.append(leftMeta, rightMeta);
+
+      btn.append(top, preview, meta);
+      list.append(btn);
+    }
+  }
+
+  function renderDetail(thread) {
+    if (!thread) {
+      $("empty-detail").classList.remove("hidden");
+      $("detail-pane").classList.add("hidden");
+      return;
+    }
+    $("empty-detail").classList.add("hidden");
+    $("detail-pane").classList.remove("hidden");
+
+    const titleEl = $("detail-title");
+    titleEl.replaceChildren();
+    const label = document.createElement("span");
+    label.textContent = thread.contact_email || `Anonymous User (${String(thread.user_id || "").slice(0, 8)})`;
+    titleEl.append(label);
+    if (thread.is_plus) {
+      const plus = document.createElement("span");
+      plus.className = "badge badge-plus";
+      plus.textContent = "Plus Priority";
+      titleEl.append(plus);
+    }
+
+    const metaEl = $("detail-meta");
+    metaEl.replaceChildren();
+    const tags = [
+      thread.app ? `App: ${thread.app}` : null,
+      thread.platform ? `Platform: ${thread.platform}` : null,
+      thread.app_version ? `Build: ${thread.app_version}` : null,
+      thread.os_version ? `OS: ${thread.os_version}` : null,
+      thread.device_model ? `Device: ${thread.device_model}` : null,
+    ].filter(Boolean);
+    for (const txt of tags) {
+      const span = document.createElement("span");
+      span.className = "meta-tag";
+      span.textContent = txt;
+      metaEl.append(span);
+    }
+    if (thread.contact_email) {
+      const mail = document.createElement("a");
+      mail.className = "meta-tag";
+      mail.href = `mailto:${thread.contact_email}`;
+      mail.textContent = `Email: ${thread.contact_email}`;
+      metaEl.append(mail);
+    }
+
+    $("status-select").value = thread.status || "open";
+
+    const list = $("messages-list");
+    list.replaceChildren();
+    if (state.messages.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-pane";
+      empty.textContent = "No messages in this thread yet.";
+      list.append(empty);
+      return;
+    }
+
+    for (const m of state.messages) {
+      const isUser = m.sender === "user";
+      const row = document.createElement("div");
+      row.className = `msg-row ${isUser ? "from-user" : "from-admin"}`;
+
+      const sender = document.createElement("div");
+      sender.className = "msg-sender";
+      sender.textContent = isUser ? "User" : "Andrew — Support";
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = m.body;
+
+      const time = document.createElement("div");
+      time.className = "msg-time";
+      time.textContent = formatTime(m.created_at);
+
+      row.append(sender, bubble, time);
+      list.append(row);
+    }
+    list.scrollTop = list.scrollHeight;
+  }
+
+  async function loadThreads() {
+    const params = new URLSearchParams({
+      action: "threads",
+      status: state.statusFilter,
+    });
+    if (state.searchQuery) params.set("q", state.searchQuery);
+    const data = await adminFetch(`?${params.toString()}`);
+    if (data.admin_email) $("admin-email-pill").textContent = data.admin_email;
+    state.threads = data.threads || [];
+    renderThreads();
+    if (state.selectedThreadId) {
+      const found = state.threads.find((t) => t.id === state.selectedThreadId);
+      if (found) renderDetail(found);
+    }
+  }
+
+  async function loadMessages(threadId, markRead) {
+    const params = new URLSearchParams({
+      action: "messages",
+      thread_id: threadId,
+      mark_read: markRead ? "1" : "0",
+    });
+    const data = await adminFetch(`?${params.toString()}`);
+    state.messages = data.messages || [];
+    renderDetail(data.thread);
+  }
+
+  async function selectThread(threadId) {
+    state.selectedThreadId = threadId;
+    renderThreads();
+    try {
+      await loadMessages(threadId, true);
+      await loadThreads();
+    } catch (err) {
+      $("reply-status").textContent = `Could not load messages: ${err.message}`;
+    }
+  }
+
+  async function refreshAll() {
+    try {
+      await loadThreads();
+      if (state.selectedThreadId) {
+        await loadMessages(state.selectedThreadId, false);
+      }
+    } catch {}
+  }
+
+  function startPolling() {
+    stopPolling();
+    state.pollTimer = setInterval(refreshAll, 15000);
+  }
+  function stopPolling() {
+    if (state.pollTimer) clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
+
+  async function enterConsole() {
+    $("auth-view").classList.add("hidden");
+    $("console-view").classList.remove("hidden");
+    $("top-actions").classList.remove("hidden");
+    await loadThreads();
+    startPolling();
+  }
+
+  // Boot
+  const hashSession = parseHashSession();
+  if (hashSession) saveSession(hashSession);
+  else state.session = loadStoredSession();
+
+  if (state.session) {
+    enterConsole().catch((err) => signOut(err.message));
+  }
+})();
+</script>
+</body>
+</html>
